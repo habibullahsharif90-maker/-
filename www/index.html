@@ -1,0 +1,2837 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5c45">
+<title>আমালে ইয়াওমিয়্যাহ — ব্যক্তিগত আমল ট্র্যাকার</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f6f4;
+  --card:#ffffff;
+  --card-2:#f8fbf9;
+  --ink:#132f27;
+  --muted:#5f756d;
+  --brand:#0f5c45;
+  --brand2:#1b7f60;
+  --brand-soft:#e4f2ec;
+  --gold:#cfa046;
+  --gold-soft:#fdf6e6;
+  --line:#dce6e0;
+  --warn:#b26a00;
+  --warn-soft:#fff4e2;
+  --danger:#b03b3b;
+  --danger-soft:#fcecec;
+  --shadow:0 8px 24px rgba(15,60,45,.07);
+  --radius:18px;
+}
+body.dark{
+  --bg:#0d1714;
+  --card:#14231e;
+  --card-2:#192c26;
+  --ink:#e6f2ec;
+  --muted:#9ab0a7;
+  --brand:#34a580;
+  --brand2:#288c6b;
+  --brand-soft:#1a362c;
+  --gold:#e4bb68;
+  --gold-soft:#2f2818;
+  --line:#243b33;
+  --warn:#f0b65a;
+  --warn-soft:#332714;
+  --danger:#ef7b7b;
+  --danger-soft:#361c1c;
+  --shadow:0 10px 28px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+.app{max-width:760px;margin:0 auto;min-height:100vh;padding-bottom:92px}
+
+/* Header */
+.top{
+  background:linear-gradient(135deg,#0b4433 0%,#156b50 55%,#1f8564 100%);
+  color:#fff;
+  padding:18px 16px 18px;
+  border-radius:0 0 26px 26px;
+  box-shadow:0 10px 26px rgba(11,68,51,.18);
+}
+.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.brand-sub{font-size:12px;opacity:.88;letter-spacing:.2px}
+.top h1{font-size:23px;line-height:1.25;margin:3px 0 2px;font-weight:700}
+.ar-sub{font-family:"Amiri",serif;font-size:18px;opacity:.9;font-weight:400;margin-left:6px}
+.top-actions{display:flex;gap:7px;flex-shrink:0}
+.icon-btn{
+  width:38px;height:38px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.12);
+  color:#fff;display:grid;place-items:center;font-size:17px;
+  transition:background .15s,transform .1s;
+}
+.icon-btn:active{transform:scale(.95)}
+
+.datebar{
+  margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;padding:6px 8px;
+}
+.datebar button{
+  width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.15);
+  color:#fff;font-size:18px;display:grid;place-items:center;
+}
+.datebar .date-center{text-align:center;flex:1;min-width:0}
+.datebar .date-text{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.datebar .date-badge{font-size:11px;opacity:.85}
+.date-input-wrap{position:relative;display:inline-block}
+.date-input-wrap input[type="date"]{
+  position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;
+}
+
+.progressbox{
+  margin-top:12px;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.18);
+  padding:12px 14px;border-radius:16px;
+}
+.progressline{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:7px;gap:8px}
+.bar{height:9px;background:rgba(255,255,255,.26);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#f5d88f,#ffe7a8);border-radius:99px;transition:width .25s ease}
+.progress-meta{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;opacity:.92;flex-wrap:wrap}
+
+/* Content */
+.content{padding:14px 14px 20px}
+.section{display:none;animation:fadeUp .18s ease}
+.section.active{display:block}
+@keyframes fadeUp{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.section-title{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:6px 2px 12px}
+.section-title h2{margin:0;font-size:20px;line-height:1.3}
+.section-title .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.back-chip{
+  padding:7px 11px;border-radius:999px;background:var(--brand-soft);color:var(--brand);
+  font-size:12px;font-weight:600;white-space:nowrap;border:1px solid var(--line);
+}
+
+/* Grid & Cards */
+.stats-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media(max-width:440px){.stats-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.stat,.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:13px;box-shadow:var(--shadow);
+}
+.stat small{display:block;font-size:11.5px;color:var(--muted)}
+.stat strong{display:block;font-size:23px;margin-top:3px;line-height:1.2}
+.stat strong.green{color:var(--brand)}
+.stat strong.warn{color:var(--warn)}
+.stat strong.danger{color:var(--danger)}
+
+.dash-card{
+  width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:12px 13px;margin-bottom:9px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:12px;transition:transform .1s,border-color .15s;
+}
+.dash-card:active{transform:scale(.99)}
+.dash-card:hover{border-color:var(--brand)}
+.ico{
+  width:42px;height:42px;border-radius:13px;background:var(--brand-soft);
+  color:var(--brand);display:grid;place-items:center;font-size:20px;flex-shrink:0;
+}
+.ico.gold{background:var(--gold-soft);color:var(--gold)}
+.dash-info{flex:1;min-width:0}
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dash-head b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-head span{font-size:12px;font-weight:700;color:var(--brand);flex-shrink:0}
+.dash-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.mini-bar{height:6px;background:var(--brand-soft);border-radius:99px;overflow:hidden;margin-top:7px}
+.mini-bar span{display:block;height:100%;background:var(--brand2);border-radius:99px;transition:width .2s}
+.arrow{color:var(--muted);font-size:20px;flex-shrink:0}
+
+/* Items */
+.item{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:13px 14px;margin-bottom:10px;box-shadow:var(--shadow);
+  transition:border-color .15s;
+}
+.item.done{border-color:rgba(27,127,96,.45);background:linear-gradient(0deg,var(--card),var(--card-2))}
+.item.disabled-item{opacity:.62}
+.itemtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.item h3{margin:0;font-size:15.5px;line-height:1.35}
+.item p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+.check{
+  width:26px;height:26px;accent-color:var(--brand);flex-shrink:0;cursor:pointer;
+}
+.row{display:flex;align-items:center;gap:10px}
+.row.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.muted{font-size:12px;color:var(--muted)}
+
+/* Prayer 3-state segmented control */
+.seg{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+  background:var(--brand-soft);padding:4px;border-radius:12px;margin-top:10px;
+}
+.seg button{
+  padding:8px 4px;border-radius:9px;font-size:12px;font-weight:600;color:var(--muted);
+  transition:background .15s,color .15s;
+}
+.seg button.active.pending{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.seg button.active.done{background:var(--brand);color:#fff}
+.seg button.active.missed{background:var(--danger);color:#fff}
+
+.takbir-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+}
+.takbir-row b{font-size:13.5px}
+
+/* Arabic Adhkar cards (STRICT: only Arabic, source, count, counter, done) */
+.arabic{
+  font-family:"Amiri","Noto Naskh Arabic",serif;
+  font-size:25px;line-height:1.9;text-align:right;direction:rtl;
+  margin:6px 0 8px;color:var(--ink);
+}
+.source-line{
+  font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;
+  font-size:11px;font-weight:600;background:var(--brand-soft);color:var(--brand);
+}
+.pill.gold{background:var(--gold-soft);color:#8f681d}
+body.dark .pill.gold{color:var(--gold)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.danger{background:var(--danger-soft);color:var(--danger)}
+
+.counter{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+}
+.counter-controls{display:flex;align-items:center;gap:7px}
+.cbtn{
+  width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
+  background:var(--brand-soft);color:var(--brand);font-size:20px;font-weight:700;
+  display:grid;place-items:center;
+}
+.cbtn.plus{background:var(--brand);color:#fff;border-color:var(--brand);width:54px}
+.cbtn.reset{width:34px;height:34px;font-size:14px;background:var(--card-2);color:var(--muted)}
+.cbtn:active{transform:scale(.95)}
+.count-box{min-width:60px;text-align:center}
+.count-box b{font-size:17px;display:block;line-height:1.1}
+.count-box small{font-size:11px;color:var(--muted)}
+.adhkar-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+
+/* Tabs */
+.tabs{
+  display:flex;gap:4px;background:var(--brand-soft);padding:4px;border-radius:13px;margin-bottom:12px;
+}
+.tabs button{
+  flex:1;padding:9px 6px;border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);
+}
+.tabs button.active{
+  background:var(--card);color:var(--brand);box-shadow:0 2px 8px rgba(0,0,0,.07);
+}
+
+/* Forms & Buttons */
+.formrow{display:flex;gap:8px;margin:8px 0}
+.formrow input,.formrow select,.formrow textarea{
+  flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);
+  border-radius:12px;background:var(--card);color:var(--ink);font-size:14px;
+}
+.formrow input:focus,.formrow select:focus,.formrow textarea:focus{
+  outline:2px solid rgba(15,92,69,.28);border-color:var(--brand);
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;
+  background:var(--brand);color:#fff;transition:opacity .15s,transform .1s;
+}
+.btn:active{transform:scale(.98)}
+.btn.secondary{background:var(--brand-soft);color:var(--brand);border:1px solid var(--line)}
+.btn.danger{background:var(--danger-soft);color:var(--danger);border:1px solid rgba(176,59,59,.22)}
+.btn.sm{padding:7px 10px;font-size:12px;border-radius:10px}
+.btn.full{width:100%}
+
+/* Reports & Charts */
+.period-nav{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;
+}
+.period-nav button{
+  width:34px;height:34px;border-radius:10px;background:var(--brand-soft);color:var(--brand);
+  font-size:18px;display:grid;place-items:center;
+}
+.period-nav b{font-size:13.5px;text-align:center}
+.chartrow{display:grid;grid-template-columns:68px 1fr 40px;gap:8px;align-items:center;margin:9px 0;font-size:12px}
+.chartbar{height:9px;background:var(--brand-soft);border-radius:99px;overflow:hidden}
+.chartbar span{display:block;height:100%;background:linear-gradient(90deg,var(--brand2),#36a883);border-radius:99px}
+.listrow{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--line);
+}
+.listrow:last-child{border-bottom:0}
+.listrow .name{flex:1;min-width:0}
+.listrow small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.delta{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}
+.delta.up{background:var(--brand-soft);color:var(--brand)}
+.delta.down{background:var(--danger-soft);color:var(--danger)}
+.delta.flat{background:var(--card-2);color:var(--muted)}
+
+.note{
+  background:var(--gold-soft);border:1px solid rgba(207,160,70,.35);
+  padding:11px 13px;border-radius:14px;font-size:12px;color:#735619;margin:10px 0;line-height:1.5;
+}
+body.dark .note{color:#ecd092}
+
+/* Switch toggle */
+.switch{position:relative;display:inline-block;width:44px;height:25px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{
+  position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s;cursor:pointer;
+}
+.slider:before{
+  content:"";position:absolute;height:19px;width:19px;left:3px;bottom:3px;
+  background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.2);
+}
+.switch input:checked + .slider{background:var(--brand)}
+.switch input:checked + .slider:before{transform:translateX(19px)}
+
+/* Bottom nav */
+.bottomnav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:min(760px,100%);
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:var(--card);border-top:1px solid var(--line);
+  padding:6px 4px max(8px,env(safe-area-inset-bottom));
+  z-index:20;box-shadow:0 -6px 20px rgba(0,0,0,.06);
+}
+.navbtn{
+  padding:5px 2px;border-radius:12px;color:var(--muted);font-size:11px;font-weight:500;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.navbtn .ni{font-size:19px;line-height:1.1}
+.navbtn.active{color:var(--brand);background:var(--brand-soft);font-weight:700}
+
+/* Drawer / Menu sheet */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.48);
+  display:none;align-items:flex-end;justify-content:center;z-index:50;padding:12px;
+}
+.modal-backdrop.open{display:flex}
+.modal-backdrop.center{align-items:center}
+.modal{
+  width:min(540px,100%);max-height:86vh;overflow-y:auto;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:22px;padding:18px 16px;box-shadow:0 16px 48px rgba(0,0,0,.26);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal-head h3{margin:0;font-size:17px}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.menu-tile{
+  text-align:left;background:var(--card-2);border:1px solid var(--line);
+  border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;
+}
+.menu-tile .ico{width:36px;height:36px;font-size:17px;border-radius:10px}
+.menu-tile b{font-size:13px;display:block;line-height:1.3}
+.menu-tile small{font-size:11px;color:var(--muted)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);
+  background:#132f27;color:#fff;padding:10px 16px;border-radius:999px;
+  font-size:13px;font-weight:500;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;z-index:60;max-width:90vw;text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+body.dark .toast{background:#2d9e79;color:#fff}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.empty{text-align:center;color:var(--muted);padding:24px 12px;font-size:13px}
+.footer{text-align:center;color:var(--muted);font-size:11.5px;padding:16px 0 8px}
+
+.datebar .date-extra{font-size:11px;opacity:.9;margin-top:2px;line-height:1.35}
+.lang-btn{width:auto;min-width:40px;padding:0 9px;font-size:12px;font-weight:700}
+html[dir="rtl"] body{font-family:"Amiri","Noto Sans Bengali",system-ui,sans-serif}
+html[dir="rtl"] .ar-sub{margin-left:0;margin-right:6px}
+html[dir="rtl"] .dash-card{text-align:right}
+html[dir="rtl"] .menu-tile{text-align:right}
+html[dir="rtl"] .arrow{transform:scaleX(-1)}
+html[dir="rtl"] .chartrow b{text-align:left !important}
+html[dir="rtl"] .back-chip{direction:rtl}
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="top">
+    <div class="topline">
+      <div>
+        <div class="brand-sub">ব্যক্তিগত আমল ট্র্যাকার</div>
+        <h1>আমালে ইয়াওমিয়্যাহ <span class="ar-sub">الأعمال اليومية</span></h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn lang-btn" id="langQuickBtn" title="ভাষা / اللغة / Language" aria-label="ভাষা পরিবর্তন">বাং</button>
+        <button class="icon-btn" id="themeBtn" title="হালকা / গাঢ় থিম" aria-label="থিম পরিবর্তন">◐</button>
+        <button class="icon-btn" id="quickBackupBtn" title="ব্যাকআপ ডাউনলোড" aria-label="ব্যাকআপ ডাউনলোড">⇩</button>
+      </div>
+    </div>
+
+    <div class="datebar">
+      <button id="prevDateBtn" aria-label="আগের দিন">‹</button>
+      <div class="date-center">
+        <div class="date-input-wrap">
+          <div class="date-text" id="todayText"></div>
+          <input type="date" id="datePicker" aria-label="তারিখ নির্বাচন">
+        </div>
+        <div class="date-extra" id="dateExtra"></div>
+        <div class="date-badge" id="dateBadge">আজ</div>
+      </div>
+      <button id="nextDateBtn" aria-label="পরের দিন">›</button>
+    </div>
+
+    <div class="progressbox">
+      <div class="progressline">
+        <span>দৈনিক আমলের অগ্রগতি</span>
+        <strong id="progressLabel">০%</strong>
+      </div>
+      <div class="bar"><span id="progressBar" style="width:0%"></span></div>
+      <div class="progress-meta">
+        <span id="metaDone">সম্পন্ন: ০</span>
+        <span id="metaPartial">আংশিক: ০</span>
+        <span id="metaLeft">বাকি: ০</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- 1. HOME / DASHBOARD -->
+    <section class="section active" id="home">
+      <div class="stats-4">
+        <div class="stat"><small>মোট নির্ধারিত</small><strong id="statTotal">০</strong></div>
+        <div class="stat"><small>সম্পন্ন</small><strong class="green" id="statDone">০</strong></div>
+        <div class="stat"><small>আংশিক</small><strong class="warn" id="statPartial">০</strong></div>
+        <div class="stat"><small>বাকি / অসম্পন্ন</small><strong class="danger" id="statLeft">০</strong></div>
+      </div>
+
+      <div id="dashboardCards"></div>
+
+      <div class="note">
+        প্রতিটি আমল একবার রেকর্ড করলেই দৈনিক সারসংক্ষেপ, সাপ্তাহিক ও মাসিক রিপোর্টে স্বয়ংক্রিয়ভাবে আপডেট হয়। বাকি নামাজের হিসাব বর্তমান দিনের হিসাব থেকে সম্পূর্ণ আলাদা রাখা হয়েছে।
+      </div>
+    </section>
+
+    <!-- 2. FIVE DAILY PRAYERS -->
+    <section class="section" id="prayer">
+      <div class="section-title">
+        <div>
+          <h2>পাঁচ ওয়াক্ত ফরজ নামাজ</h2>
+          <div class="sub">ফরজ আদায় ও তাকবীরে উলার সম্পূর্ণ পৃথক হিসাব</div>
+        </div>
+        <button class="back-chip" data-go="home">‹ ড্যাশবোর্ড</button>
+      </div>
+      <div class="card" id="prayerMiniSummary" style="margin-bottom:12px"></div>
+      <div id="prayerList"></div>
+    </section>
+
+    <!-- 3. SUNNAH MUAKKADAH -->
+    <section class="section" id="sunnah">
+      <div class="section-title">
+        <div>
+          <h2>সুন্নতে মুয়াক্কাদা</h2>
+          <div class="sub">নামাজের পূর্বাপর নির্ধারিত সুন্নত (হানাফি ফিকহ অনুযায়ী)</div>
+        </div>
+        <button class="back-chip" data-go="home">‹ ড্যাশবোর্ড</button>
+      </div>
+      <div id="sunnahList"></div>
+    </section>
+
+    <!-- 4. SUNNAH ZAYDAH -->
+    <section class="section" id="extra">
+      <div class="section-title">
+        <div>
+          <h2>সুন্নতে জায়েদা</h2>
+          <div class="sub">সুন্নতে গায়রে মুয়াক্কাদা (নফল থেকে পৃথক হিসাব)</div>
+        </div>
+        <button class="back-chip" data-go="home">‹ ড্যাশবোর্ড</button>
+      </div>
+      <div id="extraSunnahList"></div>
+      <div class="note">একই সুন্নত নামাজ সুন্নতে জায়েদা ও সাধারণ নফল তালিকায় দুইবার গণনা করা হয় না।</div>
+    </section>
+
+    <!-- 5. NAFL IBADAH -->
+    <section class="section" id="nafl">
+      <div class="section-title">
+        <div>
+          <h2>নফল ইবাদত</h2>
+          <div class="sub">বিশেষ নফল নামাজ (রাকাতসহ) ও অন্যান্য নফল আমল</div>
+        </div>
+        <button class="back-chip" data-go="home">‹ ড্যাশবোর্ড</button>
+      </div>
+      <h3 style="margin:6px 2px 8px;font-size:15px">নফল নামাজ</h3>
+      <div id="naflList"></div>
+      <h3 style="margin:14px 2px 8px;font-size:15px">অন্যান্য নফল ইবাদত</h3>
+      <div id="naflOtherList"></div>
+      <button class="btn secondary full" id="addNaflOpenBtn" style="margin-top:6px">+ নতুন নফল ইবাদত যোগ করুন</button>
+    </section>
+
+    <!-- 6. QADA / BAKI NAMAZ -->
+    <section class="section" id="qada">
+      <div class="section-title">
+        <div>
+          <h2>বাকি নামাজের হিসাব</h2>
+          <div class="sub">পূর্ববর্তী অনাদায়ী ফরজ নামাজ (বর্তমান দিন থেকে আলাদা)</div>
+        </div>
+        <button class="back-chip" data-go="home">‹ ড্যাশবোর্ড</button>
+      </div>
+      <div class="card" id="qadaSummaryCard" style="margin-bottom:12px"></div>
+      <div id="qadaList"></div>
+
+      <div class="card" style="margin-top:12px">
+        <b>বাকি নামাজ আদায় রেকর্ড করুন</b>
+        <p class="muted" style="margin:3px 0 8px">এখানে আদায় যোগ করলে শুধু বকেয়ার হিসাব কমবে; আজকের ৫ ওয়াক্তে মিশবে না।</p>
+        <div class="formrow">
+          <select id="qadaPrayerSelect">
+            <option value="fajr">ফজর</option>
+            <option value="dhuhr">যোহর</option>
+            <option value="asr">আসর</option>
+            <option value="maghrib">মাগরিব</option>
+            <option value="isha">এশা</option>
+          </select>
+          <input id="qadaPayCount" type="number" min="1" value="1" aria-label="আদায়ের সংখ্যা">
+        </div>
+        <button class="btn full" id="qadaPayBtn">আদায়ের রেকর্ড যোগ করুন</button>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <b>সাম্প্রতিক আদায়ের ইতিহাস</b>
+        <div id="qadaLogList" style="margin-top:6px"></div>
+      </div>
+    </section>
+
+    <!-- 7. MORNING & EVENING ADHKAR -->
+    <section class="section" id="adhkar">
+      <div class="section-title">
+        <div>
+          <h2>সকাল-সন্ধ্যার যিকির</h2>
+          <div class="sub">আরবি মূল পাঠ, হাদিসের সূত্র, সংখ্যা ও কাউন্টার</div>
+        </div>
+        <button class="back-chip" data-go="home">‹ ড্যাশবোর্ড</button>
+      </div>
+      <div class="tabs">
+        <button class="active" data-adhkar="morning">সকালের আমল</button>
+        <button data-adhkar="evening">সন্ধ্যার আমল</button>
+      </div>
+      <div id="adhkarList"></div>
+    </section>
+
+    <!-- 8. OTHER DHIKR & DUA -->
+    <section class="section" id="other">
+      <div class="section-title">
+        <div>
+          <h2>অন্যান্য যিকির ও দোয়া</h2>
+          <div class="sub">একক রেকর্ড ব্যবস্থা (সকাল-সন্ধ্যার সাথে মিল থাকলে দুবার গণনা নয়)</div>
+        </div>
+        <button class="back-chip" data-go="home">‹ ড্যাশবোর্ড</button>
+      </div>
+      <div class="tabs">
+        <button class="active" data-othertab="dhikr">অন্যান্য যিকির</button>
+        <button data-othertab="dua">দৈনন্দিন দোয়া</button>
+      </div>
+      <div id="otherList"></div>
+      <button class="btn secondary full" id="addCustomFromOtherBtn" style="margin-top:6px">+ নিজের যিকির বা দোয়া যোগ করুন</button>
+    </section>
+
+    <!-- 9. QURAN & ISLAMIC STUDY -->
+    <section class="section" id="quran">
+      <div class="section-title">
+        <div>
+          <h2>কুরআন তিলাওয়াত ও দ্বীনি অধ্যয়ন</h2>
+          <div class="sub">লক্ষ্য পূর্ণ না হলে আংশিক সম্পন্ন হিসেবে গণনা হবে</div>
+        </div>
+        <button class="back-chip" data-go="home">‹ ড্যাশবোর্ড</button>
+      </div>
+      <div id="studyList"></div>
+      <div class="card" style="margin-top:12px">
+        <b>আজকের পড়ার পরিমাণ যোগ করুন</b>
+        <div class="formrow">
+          <select id="studyItemSelect"></select>
+        </div>
+        <div class="formrow">
+          <input id="studyAmountInput" type="number" min="1" value="1" placeholder="পরিমাণ">
+          <button class="btn" id="studyAddBtn">+ রেকর্ড করুন</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. REPORTS (DAILY, WEEKLY, MONTHLY) -->
+    <section class="section" id="reports">
+      <div class="section-title">
+        <div>
+          <h2>সাপ্তাহিক ও মাসিক রিপোর্ট</h2>
+          <div class="sub">দৈনিক মূল রেকর্ড থেকে স্বয়ংক্রিয়ভাবে তৈরি হিসাব</div>
+        </div>
+        <button class="back-chip" data-go="home">‹ ড্যাশবোর্ড</button>
+      </div>
+      <div class="tabs">
+        <button data-report="day">দৈনিক</button>
+        <button class="active" data-report="week">সাপ্তাহিক</button>
+        <button data-report="month">মাসিক</button>
+      </div>
+      <div class="period-nav" id="periodNav">
+        <button id="periodPrevBtn" aria-label="পূর্ববর্তী সময়কাল">‹</button>
+        <b id="periodLabel"></b>
+        <button id="periodNextBtn" aria-label="পরবর্তী সময়কাল">›</button>
+      </div>
+      <div id="reportSummaryCard" class="card"></div>
+      <div id="reportHighlightsCard" class="card" style="margin-top:12px"></div>
+      <div class="card" style="margin-top:12px">
+        <h3 id="reportChartTitle" style="margin:0 0 8px;font-size:15px">দিনভিত্তিক অগ্রগতি</h3>
+        <div id="reportChart"></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin:0 0 8px;font-size:15px">বিভাগভিত্তিক পৃথক হিসাব</h3>
+        <div id="reportCategories"></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin:0 0 8px;font-size:15px">নিয়মিত বাদ পড়া আমল</h3>
+        <div id="reportMissedList"></div>
+      </div>
+    </section>
+
+    <!-- 11. SETTINGS & PERSONALIZATION -->
+    <section class="section" id="settings">
+      <div class="section-title">
+        <div>
+          <h2>সেটিংস ও আমল ব্যবস্থাপনা</h2>
+          <div class="sub">ব্যক্তিগত আমল, চালু/বন্ধ, রিমাইন্ডার ও ব্যাকআপ</div>
+        </div>
+        <button class="back-chip" data-go="home">‹ ড্যাশবোর্ড</button>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <b id="settingsLangTitle">ভাষা ও প্রদর্শন</b>
+        <div style="margin-top:9px">
+          <div class="muted" id="settingsLangLabel" style="margin-bottom:6px">অ্যাপের ভাষা</div>
+          <div class="tabs" style="margin-bottom:8px">
+            <button type="button" data-lang="bn" class="active">বাংলা</button>
+            <button type="button" data-lang="ar">العربية</button>
+            <button type="button" data-lang="en">English</button>
+          </div>
+        </div>
+        <div class="listrow">
+          <div class="name"><span id="settingsDarkLabel">গাঢ় থিম (Dark Mode)</span><small id="settingsDarkSub">রাতের বেলা চোখের আরামের জন্য</small></div>
+          <label class="switch"><input type="checkbox" id="darkToggle"><span class="slider"></span></label>
+        </div>
+        <div class="listrow">
+          <div class="name"><span id="settingsHijriLabel">হিজরী তারিখ সমন্বয়</span><small id="settingsHijriSub">চাঁদ দেখার সাথে মিলাতে দিন কম/বেশি করুন</small></div>
+          <select id="hijriOffsetSelect" style="padding:6px 9px;border:1px solid var(--line);border-radius:10px;background:var(--card-2);font-size:12px">
+            <option value="-2">-2</option>
+            <option value="-1">-1</option>
+            <option value="0" selected>0</option>
+            <option value="1">+1</option>
+            <option value="2">+2</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <b>নতুন ব্যক্তিগত আমল যোগ করুন</b>
+        <div class="formrow">
+          <select id="newItemSection">
+            <option value="sunnah">সুন্নতে মুয়াক্কাদা</option>
+            <option value="extra">সুন্নতে জায়েদা</option>
+            <option value="nafl_prayer">নফল নামাজ</option>
+            <option value="nafl_other">অন্যান্য নফল ইবাদত</option>
+            <option value="morning">সকালের যিকির</option>
+            <option value="evening">সন্ধ্যার যিকির</option>
+            <option value="other_dhikr" selected>অন্যান্য যিকির</option>
+            <option value="daily_dua">দৈনন্দিন দোয়া</option>
+            <option value="study">কুরআন ও দ্বীনি অধ্যয়ন</option>
+          </select>
+        </div>
+        <div class="formrow">
+          <input id="newItemName" placeholder="আমলের নাম">
+          <input id="newItemTarget" type="number" min="1" value="1" style="max-width:95px" aria-label="পড়ার সংখ্যা">
+        </div>
+        <div class="formrow" id="newItemUnitWrap" style="display:none">
+          <input id="newItemUnit" placeholder="একক (যেমন: পৃষ্ঠা, মিনিট, আয়াত)">
+        </div>
+        <div class="formrow" id="newItemArabicWrap">
+          <input id="newItemArabic" dir="rtl" placeholder="আরবি পাঠ (ঐচ্ছিক)">
+        </div>
+        <div class="formrow">
+          <input id="newItemSource" placeholder="হাদিসের সূত্র / বিবরণ (ঐচ্ছিক)">
+        </div>
+        <button class="btn full" id="addNewItemBtn">+ ব্যক্তিগত আমল সংরক্ষণ করুন</button>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+          <b>আমল তালিকা চালু / বন্ধ ও সম্পাদনা</b>
+          <select id="manageFilterSelect" style="padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card-2);font-size:12px">
+            <option value="all">সব বিভাগ</option>
+            <option value="sunnah">সুন্নতে মুয়াক্কাদা</option>
+            <option value="extra">সুন্নতে জায়েদা</option>
+            <option value="nafl">নফল ইবাদত</option>
+            <option value="morning">সকালের যিকির</option>
+            <option value="evening">সন্ধ্যার যিকির</option>
+            <option value="other">অন্যান্য যিকির ও দোয়া</option>
+            <option value="study">কুরআন ও অধ্যয়ন</option>
+          </select>
+        </div>
+        <p class="muted" style="margin:0 0 8px">যে আমল বন্ধ রাখবেন, সেটি দৈনিক লক্ষ্যে অসম্পন্ন/ব্যর্থ হিসেবে গণনা হবে না।</p>
+        <div id="manageItemsList"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <b>দৈনিক রিমাইন্ডার সময়সূচি</b>
+        <p class="muted" style="margin:3px 0 8px">নোটিফিকেশন চালু রেখে পছন্দের সময় সেট করুন।</p>
+        <div id="reminderList"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <b>ডেটা ব্যাকআপ ও পুনরুদ্ধার</b>
+        <p class="muted" style="margin:3px 0 10px">সব দৈনিক হিসাব, কাজা নামাজ ও ব্যক্তিগত আমল JSON ফাইলে সংরক্ষণ বা পুনরুদ্ধার করুন।</p>
+        <button class="btn full" id="backupDownloadBtn">⇩ ব্যাকআপ ডাউনলোড করুন (JSON)</button>
+        <div class="formrow" style="margin-top:10px">
+          <input id="importFileInput" type="file" accept=".json,application/json">
+        </div>
+        <button class="btn secondary full" id="importBackupBtn">ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন</button>
+      </div>
+
+      <div class="card">
+        <b>তথ্য রিসেট</b>
+        <p class="muted" style="margin:3px 0 10px">রিসেট করার আগে অবশ্যই ব্যাকআপ ডাউনলোড করে রাখুন।</p>
+        <button class="btn danger full" id="resetAllBtn">সব সংরক্ষিত তথ্য মুছে ফেলুন</button>
+      </div>
+
+      <div class="footer">আমালে ইয়াওমিয়্যাহ · সম্পূর্ণ অফলাইন-সমর্থিত ব্যক্তিগত আমল ট্র্যাকার</div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottomnav" aria-label="প্রধান নেভিগেশন">
+    <button class="navbtn active" data-go="home"><span class="ni">⌂</span>হোম</button>
+    <button class="navbtn" data-go="prayer"><span class="ni">🕌</span>নামাজ</button>
+    <button class="navbtn" data-go="adhkar"><span class="ni">📿</span>যিকির</button>
+    <button class="navbtn" data-go="reports"><span class="ni">📊</span>রিপোর্ট</button>
+    <button class="navbtn" id="moreMenuBtn"><span class="ni">☰</span>আরও</button>
+  </nav>
+</div>
+
+<!-- All-Sections Menu Sheet -->
+<div class="modal-backdrop" id="menuSheet">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>সকল বিভাগ</h3>
+      <button class="btn sm secondary" id="closeMenuSheetBtn">বন্ধ করুন</button>
+    </div>
+    <div class="menu-grid">
+      <button class="menu-tile" data-go="home"><span class="ico">🏠</span><span><b>আমালে ইয়াওমিয়্যাহ</b><small>দৈনিক সারসংক্ষেপ</small></span></button>
+      <button class="menu-tile" data-go="prayer"><span class="ico">🕌</span><span><b>পাঁচ ওয়াক্ত নামাজ</b><small>ফরজ ও তাকবীরে উলা</small></span></button>
+      <button class="menu-tile" data-go="sunnah"><span class="ico">☑</span><span><b>সুন্নতে মুয়াক্কাদা</b><small>পূর্বাপর সুন্নত</small></span></button>
+      <button class="menu-tile" data-go="extra"><span class="ico">✨</span><span><b>সুন্নতে জায়েদা</b><small>গায়রে মুয়াক্কাদা</small></span></button>
+      <button class="menu-tile" data-go="nafl"><span class="ico">🌙</span><span><b>নফল ইবাদত</b><small>নামাজ ও নফল আমল</small></span></button>
+      <button class="menu-tile" data-go="qada"><span class="ico">🗓</span><span><b>বাকি নামাজের হিসাব</b><small>অনাদায়ী কাজা নামাজ</small></span></button>
+      <button class="menu-tile" data-go="adhkar"><span class="ico">☀</span><span><b>সকাল-সন্ধ্যার যিকির</b><small>আরবি ও কাউন্টার</small></span></button>
+      <button class="menu-tile" data-go="other"><span class="ico">📿</span><span><b>অন্যান্য যিকির ও দোয়া</b><small>দৈনন্দিন দোয়া</small></span></button>
+      <button class="menu-tile" data-go="quran"><span class="ico">📖</span><span><b>কুরআন ও অধ্যয়ন</b><small>তিলাওয়াত ও লক্ষ্য</small></span></button>
+      <button class="menu-tile" data-go="reports"><span class="ico">📊</span><span><b>সাপ্তাহিক ও মাসিক রিপোর্ট</b><small>ইতিহাস ও চার্ট</small></span></button>
+      <button class="menu-tile" data-go="settings" style="grid-column:span 2"><span class="ico">⚙</span><span><b>সেটিংস ও ব্যক্তিগত আমল ব্যবস্থাপনা</b><small>ব্যাকআপ, থিম, রিমাইন্ডার</small></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Item Modal -->
+<div class="modal-backdrop center" id="editModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="editModalTitle">আমল সম্পাদনা</h3>
+      <button class="btn sm secondary" id="closeEditModalBtn">বাতিল</button>
+    </div>
+    <input type="hidden" id="editItemId">
+    <input type="hidden" id="editItemKind">
+    <div class="formrow"><input id="editItemName" placeholder="আমলের নাম"></div>
+    <div class="formrow" id="editArabicWrap"><input id="editItemArabic" dir="rtl" placeholder="আরবি পাঠ"></div>
+    <div class="formrow" id="editSourceWrap"><input id="editItemSource" placeholder="সূত্র"></div>
+    <div class="formrow">
+      <input id="editItemTarget" type="number" min="1" value="1" placeholder="দৈনিক লক্ষ্য">
+    </div>
+    <button class="btn full" id="saveEditItemBtn">পরিবর্তন সংরক্ষণ করুন</button>
+  </div>
+</div>
+
+<!-- Qada Edit Modal -->
+<div class="modal-backdrop center" id="qadaEditModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="qadaEditTitle">বাকি নামাজের লক্ষ্য ও হিসাব</h3>
+      <button class="btn sm secondary" id="closeQadaModalBtn">বাতিল</button>
+    </div>
+    <input type="hidden" id="qadaEditKey">
+    <label class="muted">পূর্ববর্তী মোট অনাদায়ী সংখ্যা</label>
+    <div class="formrow"><input id="qadaEditTotal" type="number" min="0" value="0"></div>
+    <label class="muted">আদায় করা হয়েছে</label>
+    <div class="formrow"><input id="qadaEditPaid" type="number" min="0" value="0"></div>
+    <label class="muted">ব্যক্তিগত আদায়ের লক্ষ্য (দৈনিক)</label>
+    <div class="formrow"><input id="qadaEditGoal" type="number" min="0" value="1"></div>
+    <button class="btn full" id="saveQadaEditBtn">হিসাব আপডেট করুন</button>
+  </div>
+</div>
+
+<!-- Confirm Modal (No native alert/confirm/prompt) -->
+<div class="modal-backdrop center" id="confirmModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="confirmTitle">নিশ্চিত করুন</h3>
+    </div>
+    <p id="confirmMessage" style="margin:0 0 14px;font-size:14px;color:var(--muted);line-height:1.5"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn secondary" id="confirmCancelBtn">বাতিল</button>
+      <button class="btn danger" id="confirmOkBtn">নিশ্চিত</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+
+/* ========================================================
+   I18N (বাংলা / العربية / English) + HIJRI & BANGLA DATES
+======================================================== */
+const I18N = {
+  bn: {
+    brandSub:"ব্যক্তিগত আমল ট্র্যাকার",
+    appTitle:"আমালে ইয়াওমিয়্যাহ",
+    dailyProgress:"দৈনিক আমলের অগ্রগতি",
+    done:"সম্পন্ন", partial:"আংশিক", left:"বাকি", total:"মোট নির্ধারিত",
+    leftFull:"বাকি / অসম্পন্ন",
+    today:"আজকের হিসাব", yesterday:"গতকাল (সংশোধনযোগ্য)", selectedDate:"পূর্ববর্তী / নির্বাচিত তারিখ",
+    backDash:"‹ ড্যাশবোর্ড",
+    navHome:"হোম", navPrayer:"নামাজ", navAdhkar:"যিকির", navReports:"রিপোর্ট", navMore:"আরও",
+    allSections:"সকল বিভাগ", close:"বন্ধ করুন", cancel:"বাতিল", confirm:"নিশ্চিত", save:"সংরক্ষণ করুন",
+    edit:"সম্পাদনা", del:"মুছুন", reset:"রিসেট",
+    secPrayer:"পাঁচ ওয়াক্ত নামাজ", secPrayerFull:"পাঁচ ওয়াক্ত ফরজ নামাজ",
+    secPrayerSub:"ফরজ আদায় ও তাকবীরে উলার সম্পূর্ণ পৃথক হিসাব",
+    secSunnah:"সুন্নতে মুয়াক্কাদা", secSunnahSub:"নামাজের পূর্বাপর নির্ধারিত সুন্নত (হানাফি ফিকহ অনুযায়ী)",
+    secExtra:"সুন্নতে জায়েদা", secExtraSub:"সুন্নতে গায়রে মুয়াক্কাদা (নফল থেকে পৃথক হিসাব)",
+    secNafl:"নফল ইবাদত", secNaflSub:"বিশেষ নফল নামাজ (রাকাতসহ) ও অন্যান্য নফল আমল",
+    secQada:"বাকি নামাজের হিসাব", secQadaSub:"পূর্ববর্তী অনাদায়ী ফরজ নামাজ (বর্তমান দিন থেকে আলাদা)",
+    secAdhkar:"সকাল-সন্ধ্যার যিকির", secAdhkarSub:"আরবি মূল পাঠ, হাদিসের সূত্র, সংখ্যা ও কাউন্টার",
+    secOther:"অন্যান্য যিকির ও দোয়া", secOtherSub:"একক রেকর্ড ব্যবস্থা (সকাল-সন্ধ্যার সাথে মিল থাকলে দুবার গণনা নয়)",
+    secQuran:"কুরআন ও অধ্যয়ন", secQuranFull:"কুরআন তিলাওয়াত ও দ্বীনি অধ্যয়ন",
+    secQuranSub:"লক্ষ্য পূর্ণ না হলে আংশিক সম্পন্ন হিসেবে গণনা হবে",
+    secReports:"সাপ্তাহিক ও মাসিক রিপোর্ট", secReportsSub:"দৈনিক মূল রেকর্ড থেকে স্বয়ংক্রিয়ভাবে তৈরি হিসাব",
+    secSettings:"সেটিংস ও আমল ব্যবস্থাপনা", secSettingsSub:"ব্যক্তিগত আমল, চালু/বন্ধ, রিমাইন্ডার ও ব্যাকআপ",
+    morningTab:"সকালের আমল", eveningTab:"সন্ধ্যার আমল",
+    otherDhikrTab:"অন্যান্য যিকির", dailyDuaTab:"দৈনন্দিন দোয়া",
+    repDay:"দৈনিক", repWeek:"সাপ্তাহিক", repMonth:"মাসিক",
+    prayerPending:"এখনো সময় বাকি", prayerDone:"আদায় হয়েছে", prayerMissed:"আদায় হয়নি",
+    takbirUla:"তাকবীরে উলা", takbirSub:"ফরজ থেকে সম্পূর্ণ পৃথক হিসাব",
+    fardDoneLbl:"ফরজ আদায়", missedLbl:"আদায় হয়নি",
+    rakat:"রাকাত", countLbl:"পড়ার সংখ্যা", times:"বার", source:"সূত্র",
+    singleRec:"একক রেকর্ড",
+    qadaOwed:"মোট অনাদায়ী", qadaPaid:"আদায় হয়েছে", qadaRem:"অবশিষ্ট বাকি",
+    settingsLangTitle:"ভাষা ও প্রদর্শন", settingsLangLabel:"অ্যাপের ভাষা",
+    settingsDarkLabel:"গাঢ় থিম (Dark Mode)", settingsDarkSub:"রাতের বেলা চোখের আরামের জন্য",
+    settingsHijriLabel:"হিজরী তারিখ সমন্বয়", settingsHijriSub:"চাঁদ দেখার সাথে মিলাতে দিন কম/বেশি করুন",
+    addBtn:"+ ব্যক্তিগত আমল সংরক্ষণ করুন",
+    namePlaceholder:"আমলের নাম",
+    addSuccess:"নতুন ব্যক্তিগত আমল যোগ হয়েছে",
+    delTitle:"আমল মুছে ফেলুন", delMsg:"এই আমলটি তালিকা থেকে বাদ দিতে চান?",
+    deletedMsg:"আমলটি বাদ দেওয়া হয়েছে",
+    langBtn:"বাং"
+  },
+  ar: {
+    brandSub:"متابع الأعمال الشخصي",
+    appTitle:"الأعمال اليومية",
+    dailyProgress:"تقدم الأعمال اليومية",
+    done:"مكتمل", partial:"جزئي", left:"متبقٍ", total:"إجمالي المهام",
+    leftFull:"متبقٍ / غير مكتمل",
+    today:"حساب اليوم", yesterday:"أمس (قابل للتعديل)", selectedDate:"تاريخ محدد",
+    backDash:"‹ الرئيسية",
+    navHome:"الرئيسية", navPrayer:"الصلاة", navAdhkar:"الأذكار", navReports:"التقارير", navMore:"المزيد",
+    allSections:"جميع الأقسام", close:"إغلاق", cancel:"إلغاء", confirm:"تأكيد", save:"حفظ",
+    edit:"تعديل", del:"حذف", reset:"إعادة",
+    secPrayer:"الصلوات الخمس", secPrayerFull:"الصلوات الخمس المفروضة",
+    secPrayerSub:"حساب منفصل تماماً للفرائض وتكبيرة الإحرام",
+    secSunnah:"السنن المؤكدة", secSunnahSub:"السنن الرواتب قبل الصلاة وبعدها",
+    secExtra:"السنن الزائدة", secExtraSub:"السنن غير المؤكدة (منفصلة عن النوافل)",
+    secNafl:"النوافل", secNaflSub:"صلوات النوافل والعبادات الإضافية",
+    secQada:"حساب الصلوات الفائتة", secQadaSub:"القضاء منفصل تماماً عن صلوات اليوم",
+    secAdhkar:"أذكار الصباح والمساء", secAdhkarSub:"النص العربي، المصدر، العدد، والعداد",
+    secOther:"أذكار وأدعية أخرى", secOtherSub:"نظام السجل الواحد بدون تكرار",
+    secQuran:"القرآن والمطالعة", secQuranFull:"تلاوة القرآن والمطالعة الإسلامية",
+    secQuranSub:"الأهداف غير المكتملة تُحسب كجزئية",
+    secReports:"التقارير الأسبوعية والشهرية", secReportsSub:"ملخص تلقائي من السجل اليومي",
+    secSettings:"الإعدادات وإدارة الأعمال", secSettingsSub:"الأعمال الشخصية، اللغة، النسخ الاحتياطي",
+    morningTab:"أذكار الصباح", eveningTab:"أذكار المساء",
+    otherDhikrTab:"أذكار أخرى", dailyDuaTab:"الأدعية اليومية",
+    repDay:"يومي", repWeek:"أسبوعي", repMonth:"شهري",
+    prayerPending:"الوقت باقٍ", prayerDone:"تمت الصلاة", prayerMissed:"لم تُصلَّ",
+    takbirUla:"تكبيرة الإحرام الأولى", takbirSub:"حساب منفصل عن الفرض",
+    fardDoneLbl:"الفرائض", missedLbl:"الفائتة اليوم",
+    rakat:"ركعة", countLbl:"العدد المطلوب", times:"مرة", source:"المصدر",
+    singleRec:"سجل واحد",
+    qadaOwed:"الإجمالي", qadaPaid:"تم قضاؤها", qadaRem:"المتبقي",
+    settingsLangTitle:"اللغة والمظهر", settingsLangLabel:"لغة التطبيق",
+    settingsDarkLabel:"الوضع الداكن", settingsDarkSub:"لراحة العين ليلاً",
+    settingsHijriLabel:"تعديل التاريخ الهجري", settingsHijriSub:"لتوافق رؤية الهلال",
+    addBtn:"+ إضافة عمل شخصي",
+    namePlaceholder:"اسم العمل",
+    addSuccess:"تمت إضافة العمل الشخصي",
+    delTitle:"حذف العمل", delMsg:"هل تريد حذف هذا العمل من القائمة؟",
+    deletedMsg:"تم حذف العمل",
+    langBtn:"ع"
+  },
+  en: {
+    brandSub:"Personal Amal Tracker",
+    appTitle:"Amale Yawmiyah",
+    dailyProgress:"Daily Progress",
+    done:"Done", partial:"Partial", left:"Left", total:"Total Planned",
+    leftFull:"Remaining",
+    today:"Today", yesterday:"Yesterday (editable)", selectedDate:"Selected Date",
+    backDash:"‹ Dashboard",
+    navHome:"Home", navPrayer:"Prayer", navAdhkar:"Adhkar", navReports:"Reports", navMore:"More",
+    allSections:"All Sections", close:"Close", cancel:"Cancel", confirm:"Confirm", save:"Save",
+    edit:"Edit", del:"Delete", reset:"Reset",
+    secPrayer:"Five Daily Prayers", secPrayerFull:"Five Daily Fard Prayers",
+    secPrayerSub:"Separate tracking for Fard & Takbir-e-Ula",
+    secSunnah:"Sunnah Muakkadah", secSunnahSub:"Emphasized Sunnah prayers before/after Fard",
+    secExtra:"Sunnah Zaydah", secExtraSub:"Non-emphasized Sunnah (separate from Nafl)",
+    secNafl:"Nafl Worship", secNaflSub:"Voluntary prayers (with rakats) & deeds",
+    secQada:"Qada Prayer Tracker", secQadaSub:"Past missed prayers (separate from today)",
+    secAdhkar:"Morning & Evening Adhkar", secAdhkarSub:"Arabic text, Hadith source, target & counter",
+    secOther:"Other Dhikr & Duas", secOtherSub:"Single-record system (no double counting)",
+    secQuran:"Quran & Islamic Study", secQuranFull:"Quran Recitation & Islamic Study",
+    secQuranSub:"Unfinished targets count as Partial",
+    secReports:"Weekly & Monthly Reports", secReportsSub:"Auto-generated from daily master records",
+    secSettings:"Settings & Manage Items", secSettingsSub:"Custom deeds, language, reminders & backup",
+    morningTab:"Morning Adhkar", eveningTab:"Evening Adhkar",
+    otherDhikrTab:"Other Dhikr", dailyDuaTab:"Daily Duas",
+    repDay:"Daily", repWeek:"Weekly", repMonth:"Monthly",
+    prayerPending:"Pending", prayerDone:"Prayed", prayerMissed:"Missed",
+    takbirUla:"Takbir-e-Ula", takbirSub:"Tracked separately from Fard",
+    fardDoneLbl:"Fard Done", missedLbl:"Missed",
+    rakat:"rakats", countLbl:"Target", times:"times", source:"Source",
+    singleRec:"Single Record",
+    qadaOwed:"Total Owed", qadaPaid:"Paid", qadaRem:"Remaining",
+    settingsLangTitle:"Language & Display", settingsLangLabel:"App Language",
+    settingsDarkLabel:"Dark Mode", settingsDarkSub:"Comfortable viewing at night",
+    settingsHijriLabel:"Hijri Date Adjustment", settingsHijriSub:"Adjust days to match local moon sighting",
+    addBtn:"+ Save Personal Item",
+    namePlaceholder:"Item name",
+    addSuccess:"Personal item added",
+    delTitle:"Remove Item", delMsg:"Do you want to remove this item from the list?",
+    deletedMsg:"Item removed",
+    langBtn:"EN"
+  }
+};
+
+const PRAYER_NAMES = {
+  fajr:    { bn:"ফজর",    ar:"الفجر",  en:"Fajr" },
+  dhuhr:   { bn:"যোহর",   ar:"الظهر",  en:"Dhuhr" },
+  asr:     { bn:"আসর",    ar:"العصر",  en:"Asr" },
+  maghrib: { bn:"মাগরিব", ar:"المغرب", en:"Maghrib" },
+  isha:    { bn:"এশা",    ar:"العشاء", en:"Isha" }
+};
+
+const ITEM_LABELS = {
+  sun_fajr_b2:    { bn:"ফজরের ফরজের আগে ২ রাকাত", ar:"ركعتان قبل الفجر", en:"2 Rakats before Fajr" },
+  sun_dhuhr_b4:   { bn:"যোহরের ফরজের আগে ৪ রাকাত", ar:"أربع ركعات قبل الظهر", en:"4 Rakats before Dhuhr" },
+  sun_dhuhr_a2:   { bn:"যোহরের ফরজের পরে ২ রাকাত", ar:"ركعتان بعد الظهر", en:"2 Rakats after Dhuhr" },
+  sun_maghrib_a2: { bn:"মাগরিবের ফরজের পরে ২ রাকাত", ar:"ركعتان بعد المغرب", en:"2 Rakats after Maghrib" },
+  sun_isha_a2:    { bn:"এশার ফরজের পরে ২ রাকাত", ar:"ركعتان بعد العشاء", en:"2 Rakats after Isha" },
+  ext_asr_b4:     { bn:"আসরের ফরজের আগে ৪ রাকাত সুন্নত", ar:"أربع ركعات قبل العصر", en:"4 Rakats before Asr" },
+  ext_isha_b4:    { bn:"এশার ফরজের আগে ৪ রাকাত সুন্নত", ar:"أربع ركعات قبل العشاء", en:"4 Rakats before Isha" },
+  nafl_tahajjud:  { bn:"তাহাজ্জুদ", ar:"التهجد", en:"Tahajjud" },
+  nafl_ishraq:    { bn:"ইশরাক", ar:"الإشراق", en:"Ishraq" },
+  nafl_duha:      { bn:"চাশত বা দুহা", ar:"الضحى", en:"Duha (Chasht)" },
+  nafl_awwabin:   { bn:"আওয়াবিন", ar:"الأوابين", en:"Awwabin" },
+  nafl_masjid:    { bn:"তাহিয়্যাতুল মসজিদ", ar:"تحية المسجد", en:"Tahiyyatul Masjid" },
+  nafl_wudu:      { bn:"তাহিয়্যাতুল অজু", ar:"تحية الوضوء", en:"Tahiyyatul Wudu" },
+  nafl_other_salah:{ bn:"অন্যান্য নফল নামাজ", ar:"نوافل أخرى", en:"Other Nafl Prayer" },
+  nafl_fast:      { bn:"নফল রোজা", ar:"صيام نافلة", en:"Voluntary Fast" },
+  nafl_personal:  { bn:"অন্যান্য ব্যক্তিগত নফল ইবাদত", ar:"عبادات نافلة شخصية", en:"Other Personal Nafl" },
+  st_quran_read:  { bn:"কুরআন তিলাওয়াত", ar:"تلاوة القرآن", en:"Quran Recitation" },
+  st_quran_hifz:  { bn:"কুরআন মুখস্থ ও পুনরাবৃত্তি", ar:"حفظ القرآن والمراجعة", en:"Quran Hifz & Revision" },
+  st_hadith:      { bn:"হাদিস অধ্যয়ন", ar:"مطالعة الحديث", en:"Hadith Study" },
+  st_book:        { bn:"দ্বীনি কিতাব পড়া", ar:"قراءة كتاب إسلامي", en:"Islamic Book Reading" },
+  rem_morning:    { bn:"সকালের যিকির", ar:"أذكار الصباح", en:"Morning Adhkar" },
+  rem_evening:    { bn:"সন্ধ্যার যিকির", ar:"أذكار المساء", en:"Evening Adhkar" },
+  rem_quran:      { bn:"কুরআন তিলাওয়াত", ar:"تلاوة القرآن", en:"Quran Recitation" },
+  rem_review:     { bn:"রাতের আমল পর্যালোচনা", ar:"مراجعة الأعمال ليلاً", en:"Nightly Review" }
+};
+
+const BANGLA_MONTHS = {
+  bn:["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন","কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ","ফাল্গুন","চৈত্র"],
+  ar:["بويشاخ","جويشتو","آشار","شرابون","بهادرو","آشوين","كارتيك","أغراهايون","بوش","ماغ","فالغون","تشويترو"],
+  en:["Boishakh","Jyoishtho","Asharh","Srabon","Bhadro","Ashwin","Kartik","Agrahayon","Poush","Magh","Falgun","Chaitra"]
+};
+
+const HIJRI_MONTHS = {
+  bn:["মুহাররম","সফর","রবিউল আউয়াল","রবিউস সানি","জমাদিউল আউয়াল","জমাদিউস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"],
+  ar:["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"],
+  en:["Muharram","Safar","Rabi' al-Awwal","Rabi' al-Thani","Jumada al-Ula","Jumada al-Thani","Rajab","Sha'ban","Ramadan","Shawwal","Dhu al-Qa'dah","Dhu al-Hijjah"]
+};
+
+function currentLang() { return (store && store.lang) ? store.lang : "bn"; }
+function t(key) {
+  const l = currentLang();
+  return (I18N[l] && I18N[l][key]) || I18N.bn[key] || key;
+}
+function fmtNum(n) {
+  const l = currentLang();
+  if (l === "bn") return String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[+d]);
+  if (l === "ar") return String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[+d]);
+  return String(n);
+}
+function prayerName(key) {
+  const p = PRAYER_NAMES[key];
+  return p ? (p[currentLang()] || p.bn) : key;
+}
+function itemLabel(item) {
+  const l = currentLang();
+  const mapped = ITEM_LABELS[item.id];
+  if (mapped && item.label === mapped.bn) return mapped[l] || mapped.bn;
+  return item.label || item.name || "";
+}
+
+/* Revised Bangladesh Bangla Calendar (Bangla Academy) */
+function getBanglaDateString(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const gDate = new Date(y, m - 1, d, 12, 0, 0);
+  const isLeap = yr => (yr % 4 === 0 && yr % 100 !== 0) || (yr % 400 === 0);
+  let bYear = y - 593;
+  let pohela = new Date(y, 3, 14, 12, 0, 0); // 14 April
+  if (gDate < pohela) {
+    bYear -= 1;
+    pohela = new Date(y - 1, 3, 14, 12, 0, 0);
+  }
+  const diffDays = Math.floor((gDate - pohela) / 86400000);
+  const falgunLeap = isLeap(bYear + 594);
+  const monthLens = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, falgunLeap ? 31 : 30, 30];
+  let rem = diffDays;
+  let mi = 0;
+  while (mi < 11 && rem >= monthLens[mi]) {
+    rem -= monthLens[mi];
+    mi++;
+  }
+  const bDay = rem + 1;
+  const l = currentLang();
+  const mName = (BANGLA_MONTHS[l] || BANGLA_MONTHS.bn)[mi];
+  const suffix = l === "bn" ? " বঙ্গাব্দ" : (l === "ar" ? " بنغالي" : " BS");
+  return `${fmtNum(bDay)} ${mName} ${fmtNum(bYear)}${suffix}`;
+}
+
+/* Hijri Date with optional moon-sighting offset */
+function getHijriDateString(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const offset = Number(store.hijriOffset) || 0;
+  const gDate = new Date(y, m - 1, d + offset, 12, 0, 0);
+  const l = currentLang();
+  try {
+    const parts = new Intl.DateTimeFormat("en-TN-u-ca-islamic-umalqura", {
+      day:"numeric", month:"numeric", year:"numeric"
+    }).formatToParts(gDate);
+    const hDay = Number(parts.find(p => p.type === "day")?.value || 1);
+    const hMonth = Number(parts.find(p => p.type === "month")?.value || 1) - 1;
+    const hYear = Number(parts.find(p => p.type === "year")?.value || 1448);
+    const mName = (HIJRI_MONTHS[l] || HIJRI_MONTHS.bn)[Math.max(0, Math.min(11, hMonth))];
+    const suffix = l === "bn" ? " হিজরী" : (l === "ar" ? " هـ" : " AH");
+    return `${fmtNum(hDay)} ${mName} ${fmtNum(hYear)}${suffix}`;
+  } catch (e) {
+    return "";
+  }
+}
+
+function applyLanguageUI() {
+  const l = currentLang();
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+
+  const qb = document.getElementById("langQuickBtn");
+  if (qb) qb.textContent = t("langBtn");
+
+  document.querySelectorAll("[data-lang]").forEach(b =>
+    b.classList.toggle("active", b.dataset.lang === l)
+  );
+
+  const setText = (sel, txt) => {
+    const el = document.querySelector(sel);
+    if (el) el.textContent = txt;
+  };
+  setText(".brand-sub", t("brandSub"));
+  setText(".progressline span", t("dailyProgress"));
+  setText("#settingsLangTitle", t("settingsLangTitle"));
+  setText("#settingsLangLabel", t("settingsLangLabel"));
+  setText("#settingsDarkLabel", t("settingsDarkLabel"));
+  setText("#settingsDarkSub", t("settingsDarkSub"));
+  setText("#settingsHijriLabel", t("settingsHijriLabel"));
+  setText("#settingsHijriSub", t("settingsHijriSub"));
+  setText("#addNewItemBtn", t("addBtn"));
+
+  const ni = document.getElementById("newItemName");
+  if (ni) ni.placeholder = t("namePlaceholder");
+
+  // Update main section titles
+  const titleMap = {
+    prayer: ["secPrayerFull", "secPrayerSub"],
+    sunnah: ["secSunnah", "secSunnahSub"],
+    extra: ["secExtra", "secExtraSub"],
+    nafl: ["secNafl", "secNaflSub"],
+    qada: ["secQada", "secQadaSub"],
+    adhkar: ["secAdhkar", "secAdhkarSub"],
+    other: ["secOther", "secOtherSub"],
+    quran: ["secQuranFull", "secQuranSub"],
+    reports: ["secReports", "secReportsSub"],
+    settings: ["secSettings", "secSettingsSub"]
+  };
+  Object.entries(titleMap).forEach(([secId, [tk, sk]]) => {
+    setText(`#${secId} .section-title h2`, t(tk));
+    setText(`#${secId} .section-title .sub`, t(sk));
+  });
+
+  // Back chips
+  document.querySelectorAll(".back-chip").forEach(el => el.textContent = t("backDash"));
+
+  // Tabs
+  setText('[data-adhkar="morning"]', t("morningTab"));
+  setText('[data-adhkar="evening"]', t("eveningTab"));
+  setText('[data-othertab="dhikr"]', t("otherDhikrTab"));
+  setText('[data-othertab="dua"]', t("dailyDuaTab"));
+  setText('[data-report="day"]', t("repDay"));
+  setText('[data-report="week"]', t("repWeek"));
+  setText('[data-report="month"]', t("repMonth"));
+
+  // Bottom nav
+  const navLabels = { home:"navHome", prayer:"navPrayer", adhkar:"navAdhkar", reports:"navReports" };
+  Object.entries(navLabels).forEach(([k, lk]) => {
+    const btn = document.querySelector(`.bottomnav .navbtn[data-go="${k}"]`);
+    if (btn && btn.lastChild) btn.lastChild.textContent = t(lk);
+  });
+  const moreBtn = document.getElementById("moreMenuBtn");
+  if (moreBtn && moreBtn.lastChild) moreBtn.lastChild.textContent = t("navMore");
+
+  // Home 4 stat labels
+  const statSmalls = document.querySelectorAll("#home .stats-4 .stat small");
+  if (statSmalls.length === 4) {
+    statSmalls[0].textContent = t("total");
+    statSmalls[1].textContent = t("done");
+    statSmalls[2].textContent = t("partial");
+    statSmalls[3].textContent = t("leftFull");
+  }
+
+  // Modal headers & buttons
+  setText("#menuSheet .modal-head h3", t("allSections"));
+  setText("#closeMenuSheetBtn", t("close"));
+  setText("#confirmCancelBtn", t("cancel"));
+  setText("#confirmOkBtn", t("confirm"));
+}
+
+const STORAGE_KEY = "amalTrackerV2";
+const LEGACY_KEY = "amalTrackerV1";
+
+/* Helpers */
+const bn = n => fmtNum(n);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+const isoFrom = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const isoToday = () => isoFrom(new Date());
+const addDays = (iso, delta) => {
+  const d = new Date(iso + "T12:00:00");
+  d.setDate(d.getDate() + delta);
+  return isoFrom(d);
+};
+const dateLabel = iso => {
+  const d = new Date(iso + "T12:00:00");
+  const loc = currentLang() === "ar" ? "ar-EG" : (currentLang() === "en" ? "en-US" : "bn-BD");
+  return d.toLocaleDateString(loc, { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+};
+const shortDayLabel = iso => {
+  const d = new Date(iso + "T12:00:00");
+  return d.toLocaleDateString(currentLang()==="ar"?"ar-EG":currentLang()==="en"?"en-US":"bn-BD", { weekday:"short" });
+};
+const monthLabel = (year, monthIdx) => {
+  const d = new Date(year, monthIdx, 15);
+  return d.toLocaleDateString(currentLang()==="ar"?"ar-EG":currentLang()==="en"?"en-US":"bn-BD", { month:"long", year:"numeric" });
+};
+
+/* Core Fixed Data Definitions */
+const PRAYERS = [
+  { key:"fajr", label:"ফজর" },
+  { key:"dhuhr", label:"যোহর" },
+  { key:"asr", label:"আসর" },
+  { key:"maghrib", label:"মাগরিব" },
+  { key:"isha", label:"এশা" }
+];
+
+const DEFAULT_SUNNAH = [
+  { id:"sun_fajr_b2", label:"ফজরের ফরজের আগে ২ রাকাত", enabled:true },
+  { id:"sun_dhuhr_b4", label:"যোহরের ফরজের আগে ৪ রাকাত", enabled:true },
+  { id:"sun_dhuhr_a2", label:"যোহরের ফরজের পরে ২ রাকাত", enabled:true },
+  { id:"sun_maghrib_a2", label:"মাগরিবের ফরজের পরে ২ রাকাত", enabled:true },
+  { id:"sun_isha_a2", label:"এশার ফরজের পরে ২ রাকাত", enabled:true }
+];
+
+const DEFAULT_EXTRA_SUNNAH = [
+  { id:"ext_asr_b4", label:"আসরের ফরজের আগে ৪ রাকাত সুন্নত", enabled:true },
+  { id:"ext_isha_b4", label:"এশার ফরজের আগে ৪ রাকাত সুন্নত", enabled:true }
+];
+
+const DEFAULT_NAFL_PRAYERS = [
+  { id:"nafl_tahajjud", label:"তাহাজ্জুদ", defaultRakats:2, enabled:true },
+  { id:"nafl_ishraq", label:"ইশরাক", defaultRakats:2, enabled:true },
+  { id:"nafl_duha", label:"চাশত বা দুহা", defaultRakats:2, enabled:true },
+  { id:"nafl_awwabin", label:"আওয়াবিন", defaultRakats:6, enabled:true },
+  { id:"nafl_masjid", label:"তাহিয়্যাতুল মসজিদ", defaultRakats:2, enabled:true },
+  { id:"nafl_wudu", label:"তাহিয়্যাতুল অজু", defaultRakats:2, enabled:true },
+  { id:"nafl_other_salah", label:"অন্যান্য নফল নামাজ", defaultRakats:2, enabled:true }
+];
+
+const DEFAULT_NAFL_OTHER = [
+  { id:"nafl_fast", label:"নফল রোজা", enabled:true },
+  { id:"nafl_personal", label:"অন্যান্য ব্যক্তিগত নফল ইবাদত", enabled:true }
+];
+
+/* Master Catalog of Authentic Verified Adhkar & Duas (Single Source of Truth)
+   collections: ["morning"], ["evening"], ["other_dhikr"], ["daily_dua"]
+   An item appearing in multiple collections uses ONE masterId & ONE count record.
+*/
+const DEFAULT_MASTER_ITEMS = [
+  /* Morning */
+  {
+    id:"m_ayatul_kursi", collections:["morning"], name:"আয়াতুল কুরসি (সকাল)",
+    arabic:"اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+    source:"সূরা আল-বাকারা ২:২৫৫; হিসনুল মুসলিম ৭৫; আল-হাকিম ১/৫৬২", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"m_ikhlas", collections:["morning"], name:"সূরা আল-ইখলাস (সকাল)",
+    arabic:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+    source:"সূরা আল-ইখলাস ১১২; সুনানে আবি দাউদ ৫০৮২; জামে আত-তিরমিযী ৩৫৭৫", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"m_falaq", collections:["morning"], name:"সূরা আল-ফালাক (সকাল)",
+    arabic:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+    source:"সূরা আল-ফালাক ১১৩; সুনানে আবি দাউদ ৫০৮২; জামে আত-তিরমিযী ৩৫৭৫", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"m_nas", collections:["morning"], name:"সূরা আন-নাস (সকাল)",
+    arabic:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+    source:"সূরা আন-নাস ১১৪; সুনানে আবি দাউদ ৫০৮২; জামে আত-তিরমিযী ৩৫৭৫", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"m_asbahna", collections:["morning"], name:"সকালের রাজত্ব ঘোষণা",
+    arabic:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+    source:"সহিহ মুসলিম ২৭২৩; হিসনুল মুসলিম ৭৫", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"m_bika_asbahna", collections:["morning"], name:"আল্লাহর নামে সকাল",
+    arabic:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
+    source:"আল-আদাবুল মুফরাদ ১১৯৯; হিসনুল মুসলিম ৭৬", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"m_sayyid", collections:["morning"], name:"সাইয়্যিদুল ইস্তিগফার (সকাল)",
+    arabic:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+    source:"সহিহ বুখারি ৬৩০৬", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"m_bismillah_shield", collections:["morning"], name:"ক্ষতি থেকে আশ্রয় (সকাল)",
+    arabic:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+    source:"সুনানে আবি দাউদ ৫০৮৮; জামে আত-তিরমিযী ৩৩৮৮", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"m_raditu", collections:["morning"], name:"সন্তুষ্টির ঘোষণা (সকাল)",
+    arabic:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+    source:"সুনানে আবি দাউদ ৫০৭২; জামে আত-তিরমিযী ৩৩৮৯", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"m_hayyu", collections:["morning"], name:"রহমতের আশ্রয় (সকাল)",
+    arabic:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+    source:"আন-নাসাঈ আল-কুবরা ১০৪০৫; সুনানে আবি দাউদ ৫০৯০", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"m_ushhiduka", collections:["morning"], name:"সাক্ষ্য প্রার্থনা (সকাল)",
+    arabic:"اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
+    source:"হিসনুল মুসলিম ৭৮; সুনানে আবি দাউদ ৫০৬৯", target:4, enabled:true, isDefault:true
+  },
+  {
+    id:"m_nimah", collections:["morning"], name:"নিয়ামতের কৃতজ্ঞতা (সকাল)",
+    arabic:"اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+    source:"হিসনুল মুসলিম ৭৯; সুনানে আবি দাউদ ৫০৭৩", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"m_afini", collections:["morning"], name:"সুস্থতা ও আশ্রয় (সকাল)",
+    arabic:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",
+    source:"হিসনুল মুসলিম ৮২; সুনানে আবি দাউদ ৫০৯০", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"m_tahlil_10", collections:["morning"], name:"তাওহীদের যিকির (সকাল)",
+    arabic:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+    source:"আন-নাসাঈ (আমালুল ইয়াওমি ওয়াল লাইলাহ ২৪)", target:10, enabled:true, isDefault:true
+  },
+  {
+    id:"m_adada", collections:["morning"], name:"সর্বাধিক ওজনদার তাসবিহ",
+    arabic:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
+    source:"সহিহ মুসলিম ৪/২০৯০", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"m_ilman", collections:["morning"], name:"উপকারী ইলম ও রিজিক",
+    arabic:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+    source:"হিসনুল মুসলিম; সুনানে ইবনে মাজাহ ৯২৫", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"m_subhanallah_100", collections:["morning","other_dhikr"], name:"সুবহানাল্লাহি ওয়া বিহামদিহি",
+    arabic:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+    source:"সহিহ মুসলিম ২৬৯২; সহিহ বুখারি ৬৪০৫", target:100, enabled:true, isDefault:true
+  },
+  {
+    id:"m_istighfar_100", collections:["morning","other_dhikr"], name:"ইস্তিগফার ও তওবা",
+    arabic:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+    source:"সহিহ বুখারি (ফাতহুল বারি ১১/১০১); সহিহ মুসলিম ২৭০২", target:100, enabled:true, isDefault:true
+  },
+
+  /* Evening */
+  {
+    id:"e_ayatul_kursi", collections:["evening"], name:"আয়াতুল কুরসি (সন্ধ্যা)",
+    arabic:"اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+    source:"সূরা আল-বাকারা ২:২৫৫; হিসনুল মুসলিম ৭৫; আল-হাকিম ১/৫৬২", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"e_ikhlas", collections:["evening"], name:"সূরা আল-ইখলাস (সন্ধ্যা)",
+    arabic:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+    source:"সূরা আল-ইখলাস ১১২; সুনানে আবি দাউদ ৫০৮২; জামে আত-তিরমিযী ৩৫৭৫", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"e_falaq", collections:["evening"], name:"সূরা আল-ফালাক (সন্ধ্যা)",
+    arabic:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+    source:"সূরা আল-ফালাক ১১৩; সুনানে আবি দাউদ ৫০৮২; জামে আত-তিরমিযী ৩৫৭৫", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"e_nas", collections:["evening"], name:"সূরা আন-নাস (সন্ধ্যা)",
+    arabic:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+    source:"সূরা আন-নাস ১১৪; সুনানে আবি দাউদ ৫০৮২; জামে আত-তিরমিযী ৩৫৭৫", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"e_amsayna", collections:["evening"], name:"সন্ধ্যার রাজত্ব ঘোষণা",
+    arabic:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+    source:"সহিহ মুসলিম ২৭২৩; হিসনুল মুসলিম ৭৫", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"e_bika_amsayna", collections:["evening"], name:"আল্লাহর নামে সন্ধ্যা",
+    arabic:"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",
+    source:"আল-আদাবুল মুফরাদ ১১৯৯; হিসনুল মুসলিম ৭৬", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"e_sayyid", collections:["evening"], name:"সাইয়্যিদুল ইস্তিগফার (সন্ধ্যা)",
+    arabic:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+    source:"সহিহ বুখারি ৬৩০৬", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"e_bismillah_shield", collections:["evening"], name:"ক্ষতি থেকে আশ্রয় (সন্ধ্যা)",
+    arabic:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+    source:"সুনানে আবি দাউদ ৫০৮৮; জামে আত-তিরমিযী ৩৩৮৮", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"e_raditu", collections:["evening"], name:"সন্তুষ্টির ঘোষণা (সন্ধ্যা)",
+    arabic:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+    source:"সুনানে আবি দাউদ ৫০৭২; জামে আত-তিরমিযী ৩৩৮৯", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"e_hayyu", collections:["evening"], name:"রহমতের আশ্রয় (সন্ধ্যা)",
+    arabic:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+    source:"আন-নাসাঈ আল-কুবরা ১০৪০৫; সুনানে আবি দাউদ ৫০৯০", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"e_ushhiduka", collections:["evening"], name:"সাক্ষ্য প্রার্থনা (সন্ধ্যা)",
+    arabic:"اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
+    source:"হিসনুল মুসলিম ৭৮; সুনানে আবি দাউদ ৫০৬৯", target:4, enabled:true, isDefault:true
+  },
+  {
+    id:"e_nimah", collections:["evening"], name:"নিয়ামতের কৃতজ্ঞতা (সন্ধ্যা)",
+    arabic:"اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+    source:"হিসনুল মুসলিম ৭৯; সুনানে আবি দাউদ ৫০৭৩", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"e_afini", collections:["evening"], name:"সুস্থতা ও আশ্রয় (সন্ধ্যা)",
+    arabic:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",
+    source:"হিসনুল মুসলিম ৮২; সুনানে আবি দাউদ ৫০৯০", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"e_tahlil_10", collections:["evening"], name:"তাওহীদের যিকির (সন্ধ্যা)",
+    arabic:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+    source:"আন-নাসাঈ (আমালুল ইয়াওমি ওয়াল লাইলাহ ২৪)", target:10, enabled:true, isDefault:true
+  },
+  {
+    id:"e_kalimat", collections:["evening"], name:"সৃষ্টির অনিষ্ট থেকে আশ্রয়",
+    arabic:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+    source:"সহিহ মুসলিম ২৭০৯; জামে আত-তিরমিযী ৩৬০৪", target:3, enabled:true, isDefault:true
+  },
+  {
+    id:"e_subhanallah_100", collections:["evening"], name:"সুবহানাল্লাহি ওয়া বিহামদিহি (সন্ধ্যা)",
+    arabic:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+    source:"সহিহ মুসলিম ২৬৯২; সহিহ বুখারি ৬৪০৫", target:100, enabled:true, isDefault:true
+  },
+
+  /* Other Dhikr */
+  {
+    id:"o_salawat", collections:["other_dhikr"], name:"দরুদ শরিফ",
+    arabic:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
+    source:"দরুদের সংক্ষিপ্ত পাঠ (সহিহ বুখারি/মুসলিম)", target:100, enabled:true, isDefault:true
+  },
+  {
+    id:"o_tasbih", collections:["other_dhikr"], name:"তাসবিহ (সুবহানাল্লাহ)",
+    arabic:"سُبْحَانَ اللَّهِ",
+    source:"সহিহ মুসলিম (তাসবিহাতে ফাতেমী)", target:33, enabled:true, isDefault:true
+  },
+  {
+    id:"o_tahmid", collections:["other_dhikr"], name:"তাহমিদ (আলহামদুলিল্লাহ)",
+    arabic:"الْحَمْدُ لِلَّهِ",
+    source:"সহিহ মুসলিম (তাসবিহাতে ফাতেমী)", target:33, enabled:true, isDefault:true
+  },
+  {
+    id:"o_takbir", collections:["other_dhikr"], name:"তাকবির (আল্লাহু আকবার)",
+    arabic:"اللَّهُ أَكْبَرُ",
+    source:"সহিহ মুসলিম (তাসবিহাতে ফাতেমী)", target:34, enabled:true, isDefault:true
+  },
+
+  /* Daily Duas */
+  {
+    id:"d_wakeup", collections:["daily_dua"], name:"ঘুম থেকে ওঠার দোয়া",
+    arabic:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+    source:"সহিহ বুখারি", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"d_sleep", collections:["daily_dua"], name:"ঘুমানোর দোয়া",
+    arabic:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+    source:"সহিহ বুখারি", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"d_leave_home", collections:["daily_dua"], name:"ঘর থেকে বের হওয়ার দোয়া",
+    arabic:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+    source:"হিসনুল মুসলিম ১৬; সুনানে আবি দাউদ ৫০৯৫; জামে আত-তিরমিযী ৩৪২৬", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"d_enter_home", collections:["daily_dua"], name:"ঘরে প্রবেশের দোয়া",
+    arabic:"بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا",
+    source:"হিসনুল মুসলিম ১৮; সুনানে আবি দাউদ ৫০৯৬", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"d_eat_start", collections:["daily_dua"], name:"খাবার শুরুর দোয়া",
+    arabic:"بِسْمِ اللَّهِ",
+    source:"সহিহ বুখারি ও মুসলিম", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"d_eat_end", collections:["daily_dua"], name:"খাবার শেষের দোয়া",
+    arabic:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+    source:"জামে আত-তিরমিযী ৩৪৫৮; সুনানে আবি দাউদ ৪০২৩", target:1, enabled:true, isDefault:true
+  },
+  {
+    id:"d_wudu_end", collections:["daily_dua"], name:"অজু শেষের দোয়া",
+    arabic:"أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+    source:"সহিহ মুসলিম ২৩৪", target:1, enabled:true, isDefault:true
+  }
+];
+
+const DEFAULT_STUDY_ITEMS = [
+  { id:"st_quran_read", label:"কুরআন তিলাওয়াত", unit:"পৃষ্ঠা", target:4, enabled:true },
+  { id:"st_quran_hifz", label:"কুরআন মুখস্থ ও পুনরাবৃত্তি", unit:"মিনিট", target:20, enabled:true },
+  { id:"st_hadith", label:"হাদিস অধ্যয়ন", unit:"মিনিট", target:15, enabled:true },
+  { id:"st_book", label:"দ্বীনি কিতাব পড়া", unit:"পৃষ্ঠা", target:10, enabled:true }
+];
+
+const DEFAULT_REMINDERS = [
+  { id:"rem_morning", label:"সকালের যিকির", time:"06:00", enabled:true },
+  { id:"rem_evening", label:"সন্ধ্যার যিকির", time:"17:00", enabled:true },
+  { id:"rem_quran", label:"কুরআন তিলাওয়াত", time:"06:30", enabled:false },
+  { id:"rem_review", label:"রাতের আমল পর্যালোচনা", time:"21:30", enabled:true }
+];
+
+const blankDay = () => ({
+  prayers: {},     // { fajr: { status: "pending"|"done"|"missed", takbir: bool } }
+  sunnah: {},      // { [id]: bool }
+  extra: {},       // { [id]: bool }
+  nafl: {},        // { [id]: { done: bool, rakats: number } }
+  naflOther: {},   // { [id]: bool }
+  counts: {},      // SINGLE SOURCE OF TRUTH for all masterItems: { [masterId]: number }
+  study: {}        // { [studyId]: number }
+});
+
+function createDefaultStore() {
+  const qada = {};
+  PRAYERS.forEach(p => { qada[p.key] = { total:0, paid:0, goal:1 }; });
+  return {
+    version: 3,
+    lang: "bn",
+    hijriOffset: 0,
+    dark: false,
+    sunnah: JSON.parse(JSON.stringify(DEFAULT_SUNNAH)),
+    extra: JSON.parse(JSON.stringify(DEFAULT_EXTRA_SUNNAH)),
+    naflPrayers: JSON.parse(JSON.stringify(DEFAULT_NAFL_PRAYERS)),
+    naflOther: JSON.parse(JSON.stringify(DEFAULT_NAFL_OTHER)),
+    masterItems: JSON.parse(JSON.stringify(DEFAULT_MASTER_ITEMS)),
+    studyItems: JSON.parse(JSON.stringify(DEFAULT_STUDY_ITEMS)),
+    reminders: JSON.parse(JSON.stringify(DEFAULT_REMINDERS)),
+    qada,
+    qadaLog: [],
+    days: {}
+  };
+}
+
+function sanitizeStore(raw) {
+  const base = createDefaultStore();
+  if (!raw || typeof raw !== "object") return base;
+  const s = base;
+  s.dark = !!raw.dark;
+  s.lang = ["bn","ar","en"].includes(raw.lang) ? raw.lang : "bn";
+  s.hijriOffset = Math.max(-2, Math.min(2, Number(raw.hijriOffset) || 0));
+  if (Array.isArray(raw.sunnah)) s.sunnah = raw.sunnah;
+  if (Array.isArray(raw.extra)) s.extra = raw.extra;
+  if (Array.isArray(raw.naflPrayers)) s.naflPrayers = raw.naflPrayers;
+  if (Array.isArray(raw.naflOther)) s.naflOther = raw.naflOther;
+  if (Array.isArray(raw.masterItems)) {
+    // Ensure ids are unique
+    const seen = new Set();
+    s.masterItems = raw.masterItems.filter(x => {
+      if (!x || !x.id || seen.has(x.id)) return false;
+      seen.add(x.id);
+      if (!Array.isArray(x.collections)) x.collections = ["other_dhikr"];
+      x.target = Math.max(1, Number(x.target) || 1);
+      x.enabled = x.enabled !== false;
+      return true;
+    });
+  }
+  if (Array.isArray(raw.studyItems)) {
+    s.studyItems = raw.studyItems.map(x => ({
+      ...x,
+      target: Math.max(1, Number(x.target) || 1),
+      enabled: x.enabled !== false
+    }));
+  }
+  if (Array.isArray(raw.reminders) && raw.reminders.length) s.reminders = raw.reminders;
+  if (raw.qada && typeof raw.qada === "object") {
+    PRAYERS.forEach(p => {
+      const q = raw.qada[p.key];
+      if (q && typeof q === "object") {
+        s.qada[p.key] = {
+          total: Math.max(0, Number(q.total) || 0),
+          paid: Math.max(0, Number(q.paid) || 0),
+          goal: Math.max(0, Number(q.goal) || 0)
+        };
+      }
+    });
+  }
+  if (Array.isArray(raw.qadaLog)) s.qadaLog = raw.qadaLog.slice(0, 100);
+  if (raw.days && typeof raw.days === "object") {
+    s.days = {};
+    Object.entries(raw.days).forEach(([dt, d]) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dt) || !d || typeof d !== "object") return;
+      s.days[dt] = {
+        prayers: d.prayers && typeof d.prayers === "object" ? d.prayers : {},
+        sunnah: d.sunnah && typeof d.sunnah === "object" ? d.sunnah : {},
+        extra: d.extra && typeof d.extra === "object" ? d.extra : {},
+        nafl: d.nafl && typeof d.nafl === "object" ? d.nafl : {},
+        naflOther: d.naflOther && typeof d.naflOther === "object" ? d.naflOther : {},
+        counts: d.counts && typeof d.counts === "object" ? d.counts : {},
+        study: d.study && typeof d.study === "object" ? d.study : {}
+      };
+    });
+  }
+  return s;
+}
+
+/* Load store (+ safe migration from legacy V1 if present) */
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return sanitizeStore(JSON.parse(raw));
+    const oldRaw = localStorage.getItem(LEGACY_KEY);
+    if (oldRaw) {
+      const old = JSON.parse(oldRaw);
+      const migrated = createDefaultStore();
+      migrated.dark = !!old.dark;
+      const pMap = { "ফজর":"fajr", "যোহর":"dhuhr", "আসর":"asr", "মাগরিব":"maghrib", "এশা":"isha" };
+      if (old.qada) {
+        Object.entries(pMap).forEach(([bnName, key]) => {
+          const val = Math.max(0, Number(old.qada[bnName]) || 0);
+          migrated.qada[key].total = val;
+        });
+      }
+      if (old.days) {
+        Object.entries(old.days).forEach(([dt, d]) => {
+          const nd = blankDay();
+          if (d.prayer) {
+            Object.entries(pMap).forEach(([bnName, key]) => {
+              nd.prayers[key] = {
+                status: d.prayer[bnName] ? "done" : "pending",
+                takbir: !!d.prayer["takbir_" + bnName]
+              };
+            });
+          }
+          migrated.days[dt] = nd;
+        });
+      }
+      return sanitizeStore(migrated);
+    }
+  } catch (err) {
+    console.warn("Storage load failed:", err);
+  }
+  return createDefaultStore();
+}
+
+let store = loadStore();
+let currentDate = isoToday();
+let adhkarPeriod = "morning";
+let otherTab = "dhikr";
+let reportPeriod = "week";
+let reportRefDate = isoToday();
+let reportMonth = new Date().getMonth();
+let reportYear = new Date().getFullYear();
+let activeSection = "home";
+let confirmCallback = null;
+
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  } catch (err) {
+    showToast("সংরক্ষণে সমস্যা হয়েছে");
+  }
+  renderAll();
+}
+
+function getDay(date = currentDate) {
+  if (!store.days[date]) store.days[date] = blankDay();
+  return store.days[date];
+}
+
+function ensurePrayer(d, key) {
+  if (!d.prayers[key]) d.prayers[key] = { status:"pending", takbir:false };
+  return d.prayers[key];
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function askConfirm(title, message, onOk) {
+  document.getElementById("confirmTitle").textContent = title;
+  document.getElementById("confirmMessage").textContent = message;
+  confirmCallback = onOk;
+  document.getElementById("confirmModal").classList.add("open");
+}
+
+/* ========================================================
+   SINGLE SOURCE OF TRUTH: DAILY ITEM COMPUTATION
+   Every metric on Home, Weekly, and Monthly comes from here.
+   Zero double counting!
+======================================================== */
+function computeDayRecords(date) {
+  const d = store.days[date] || blankDay();
+  const records = [];
+
+  // 1. Five Daily Fard Prayers (separate from Takbir)
+  PRAYERS.forEach(p => {
+    const rec = d.prayers[p.key] || { status:"pending", takbir:false };
+    records.push({
+      id: "fard_" + p.key,
+      cat: "fard",
+      catLabel: "পাঁচ ওয়াক্ত ফরজ নামাজ",
+      label: p.label + " (ফরজ)",
+      state: rec.status === "done" ? "done" : (rec.status === "missed" ? "missed" : "pending")
+    });
+  });
+
+  // 2. Takbir-e-Ula (completely separate from Fard)
+  PRAYERS.forEach(p => {
+    const rec = d.prayers[p.key] || { status:"pending", takbir:false };
+    records.push({
+      id: "takbir_" + p.key,
+      cat: "takbir",
+      catLabel: "তাকবীরে উলা",
+      label: p.label + " (তাকবীরে উলা)",
+      state: rec.takbir ? "done" : "pending"
+    });
+  });
+
+  // 3. Sunnah Muakkadah
+  store.sunnah.filter(x => x.enabled !== false).forEach(x => {
+    records.push({
+      id: x.id,
+      cat: "sunnah",
+      catLabel: "সুন্নতে মুয়াক্কাদা",
+      label: x.label,
+      state: d.sunnah[x.id] ? "done" : "pending"
+    });
+  });
+
+  // 4. Sunnah Zaydah
+  store.extra.filter(x => x.enabled !== false).forEach(x => {
+    records.push({
+      id: x.id,
+      cat: "extra",
+      catLabel: "সুন্নতে জায়েদা",
+      label: x.label,
+      state: d.extra[x.id] ? "done" : "pending"
+    });
+  });
+
+  // 5. Nafl Ibadah (Prayers + Other)
+  store.naflPrayers.filter(x => x.enabled !== false).forEach(x => {
+    const nrec = d.nafl[x.id];
+    records.push({
+      id: x.id,
+      cat: "nafl",
+      catLabel: "নফল ইবাদত",
+      label: x.label,
+      state: nrec && nrec.done ? "done" : "pending"
+    });
+  });
+  store.naflOther.filter(x => x.enabled !== false).forEach(x => {
+    records.push({
+      id: x.id,
+      cat: "nafl",
+      catLabel: "নফল ইবাদত",
+      label: x.label,
+      state: d.naflOther[x.id] ? "done" : "pending"
+    });
+  });
+
+  // 6. Master Adhkar & Duas — EACH MASTER ITEM COUNTED EXACTLY ONCE!
+  const seenMaster = new Set();
+  store.masterItems.filter(x => x.enabled !== false).forEach(x => {
+    if (seenMaster.has(x.id)) return;
+    seenMaster.add(x.id);
+    const val = Math.max(0, Number(d.counts[x.id]) || 0);
+    const state = val >= x.target ? "done" : (val > 0 ? "partial" : "pending");
+    let cat = "other";
+    let catLabel = "অন্যান্য যিকির ও দোয়া";
+    if (x.collections.includes("morning")) {
+      cat = "morning"; catLabel = "সকালের যিকির";
+    } else if (x.collections.includes("evening")) {
+      cat = "evening"; catLabel = "সন্ধ্যার যিকির";
+    }
+    records.push({
+      id: x.id,
+      cat,
+      catLabel,
+      label: x.name,
+      state,
+      progress: val,
+      target: x.target
+    });
+  });
+
+  // 7. Quran & Islamic Study (Goal-based: partial if >0 && <target)
+  store.studyItems.filter(x => x.enabled !== false).forEach(x => {
+    const val = Math.max(0, Number(d.study[x.id]) || 0);
+    const state = val >= x.target ? "done" : (val > 0 ? "partial" : "pending");
+    records.push({
+      id: x.id,
+      cat: "study",
+      catLabel: "কুরআন ও দ্বীনি অধ্যয়ন",
+      label: x.label,
+      state,
+      progress: val,
+      target: x.target
+    });
+  });
+
+  const total = records.length;
+  const done = records.filter(r => r.state === "done").length;
+  const partial = records.filter(r => r.state === "partial").length;
+  const left = total - done - partial;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
+  return { records, total, done, partial, left, pct };
+}
+
+function catStats(records, catKey) {
+  const list = records.filter(r => r.cat === catKey);
+  const done = list.filter(r => r.state === "done").length;
+  const partial = list.filter(r => r.state === "partial").length;
+  const total = list.length;
+  return { total, done, partial, left: total - done - partial, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+
+/* ========================================================
+   RENDERERS
+======================================================== */
+function renderHeader() {
+  document.getElementById("todayText").textContent = dateLabel(currentDate);
+  document.getElementById("datePicker").value = currentDate;
+  const today = isoToday();
+  const hijriStr = getHijriDateString(currentDate);
+  const banglaStr = getBanglaDateString(currentDate);
+  const de = document.getElementById("dateExtra");
+  if (de) de.textContent = [hijriStr, banglaStr].filter(Boolean).join("  •  ");
+  document.getElementById("dateBadge").textContent =
+    currentDate === today ? t("today") :
+    currentDate === addDays(today, -1) ? t("yesterday") : t("selectedDate");
+
+  const stats = computeDayRecords(currentDate);
+  document.getElementById("progressLabel").textContent = bn(stats.pct) + "%";
+  document.getElementById("progressBar").style.width = stats.pct + "%";
+  document.getElementById("metaDone").textContent = `${t("done")}: ${bn(stats.done)}`;
+  document.getElementById("metaPartial").textContent = `${t("partial")}: ${bn(stats.partial)}`;
+  document.getElementById("metaLeft").textContent = `${t("left")}: ${bn(stats.left)}`;
+}
+
+function renderHome() {
+  const stats = computeDayRecords(currentDate);
+  document.getElementById("statTotal").textContent = bn(stats.total);
+  document.getElementById("statDone").textContent = bn(stats.done);
+  document.getElementById("statPartial").textContent = bn(stats.partial);
+  document.getElementById("statLeft").textContent = bn(stats.left);
+
+  const fard = catStats(stats.records, "fard");
+  const takbir = catStats(stats.records, "takbir");
+  const sun = catStats(stats.records, "sunnah");
+  const ext = catStats(stats.records, "extra");
+  const nafl = catStats(stats.records, "nafl");
+  const morn = catStats(stats.records, "morning");
+  const even = catStats(stats.records, "evening");
+  const adhTotal = morn.total + even.total;
+  const adhDone = morn.done + even.done;
+  const adhPct = adhTotal ? Math.round((adhDone / adhTotal) * 100) : 0;
+  const oth = catStats(stats.records, "other");
+  const study = catStats(stats.records, "study");
+
+  let qadaRem = 0;
+  PRAYERS.forEach(p => {
+    const q = store.qada[p.key];
+    qadaRem += Math.max(0, q.total - q.paid);
+  });
+
+  const cards = [
+    { go:"prayer", ico:"🕌", title:t("secPrayer"), pct:fard.pct, sub:`${t("fardDoneLbl")}: ${bn(fard.done)}/${bn(fard.total)} · ${t("takbirUla")}: ${bn(takbir.done)}/${bn(takbir.total)}` },
+    { go:"sunnah", ico:"☑", title:t("secSunnah"), pct:sun.pct, sub:`${bn(sun.done)} / ${bn(sun.total)} ${t("done")}` },
+    { go:"extra", ico:"✨", title:t("secExtra"), pct:ext.pct, sub:`${bn(ext.done)} / ${bn(ext.total)} ${t("done")}` },
+    { go:"nafl", ico:"🌙", title:t("secNafl"), pct:nafl.pct, sub:`${bn(nafl.done)} / ${bn(nafl.total)} ${t("done")}` },
+    { go:"adhkar", ico:"☀", title:t("secAdhkar"), pct:adhPct, sub:`${t("morningTab")} ${bn(morn.done)}/${bn(morn.total)} · ${t("eveningTab")} ${bn(even.done)}/${bn(even.total)}` },
+    { go:"other", ico:"📿", title:t("secOther"), pct:oth.pct, sub:`${bn(oth.done)} ${t("done")} · ${bn(oth.partial)} ${t("partial")}` },
+    { go:"quran", ico:"📖", title:t("secQuranFull"), pct:study.pct, sub:`${bn(study.done)} ${t("done")} · ${bn(study.partial)} ${t("partial")}` },
+    { go:"qada", ico:"🗓", title:t("secQada"), pct:null, gold:true, sub:`${t("qadaRem")}: ${bn(qadaRem)}` },
+    { go:"reports", ico:"📊", title:t("secReports"), pct:null, sub:t("secReportsSub") }
+  ];
+
+  document.getElementById("dashboardCards").innerHTML = cards.map(c => `
+    <button class="dash-card" data-go="${c.go}">
+      <span class="ico ${c.gold ? "gold" : ""}">${c.ico}</span>
+      <span class="dash-info">
+        <span class="dash-head">
+          <b>${c.title}</b>
+          <span>${c.pct !== null ? bn(c.pct) + "%" : ""}</span>
+        </span>
+        <span class="dash-sub">${c.sub}</span>
+        ${c.pct !== null ? `<span class="mini-bar"><span style="width:${c.pct}%"></span></span>` : ""}
+      </span>
+      <span class="arrow">›</span>
+    </button>
+  `).join("");
+}
+
+function renderPrayer() {
+  const d = getDay();
+  let fDone = 0, tDone = 0, fMissed = 0;
+  PRAYERS.forEach(p => {
+    const r = d.prayers[p.key] || { status:"pending", takbir:false };
+    if (r.status === "done") fDone++;
+    if (r.status === "missed") fMissed++;
+    if (r.takbir) tDone++;
+  });
+  document.getElementById("prayerMiniSummary").innerHTML = `
+    <div class="row" style="justify-content:space-between;text-align:center">
+      <div class="grow"><small class="muted">ফরজ আদায়</small><div style="font-size:19px;font-weight:700;color:var(--brand)">${bn(fDone)} / ৫</div></div>
+      <div class="grow"><small class="muted">আদায় হয়নি</small><div style="font-size:19px;font-weight:700;color:var(--danger)">${bn(fMissed)} / ৫</div></div>
+      <div class="grow"><small class="muted">তাকবীরে উলা</small><div style="font-size:19px;font-weight:700;color:var(--gold)">${bn(tDone)} / ৫</div></div>
+    </div>
+  `;
+
+  document.getElementById("prayerList").innerHTML = PRAYERS.map(p => {
+    const r = d.prayers[p.key] || { status:"pending", takbir:false };
+    return `
+      <div class="item ${r.status === "done" ? "done" : ""}">
+        <div class="row">
+          <span class="ico">🕌</span>
+          <div class="grow">
+            <h3>${prayerName(p.key)}</h3>
+            <p>ফরজ নামাজের অবস্থা নির্বাচন করুন</p>
+          </div>
+          <span class="pill ${r.status==="done"?"":r.status==="missed"?"danger":"warn"}">
+            ${r.status==="done"?t("prayerDone"):r.status==="missed"?t("prayerMissed"):t("prayerPending")}
+          </span>
+        </div>
+        <div class="seg">
+          <button class="${r.status==="done"?"active done":""}" data-pstatus="${p.key}" data-val="done">${t("prayerDone")}</button>
+          <button class="${r.status==="missed"?"active missed":""}" data-pstatus="${p.key}" data-val="missed">${t("prayerMissed")}</button>
+          <button class="${r.status==="pending"?"active pending":""}" data-pstatus="${p.key}" data-val="pending">${t("prayerPending")}</button>
+        </div>
+        <div class="takbir-row">
+          <div>
+            <b>${prayerName(p.key)} — ${t('takbirUla')}</b>
+            <div class="muted">ফরজ থেকে সম্পূর্ণ পৃথক হিসাব</div>
+          </div>
+          <input class="check" type="checkbox" data-takbir="${p.key}" ${r.takbir?"checked":""} aria-label="${p.label} তাকবীরে উলা">
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderSunnah() {
+  const d = getDay();
+  const list = store.sunnah.filter(x => x.enabled !== false);
+  document.getElementById("sunnahList").innerHTML = list.length ? list.map(x => `
+    <div class="item ${d.sunnah[x.id] ? "done" : ""}">
+      <div class="itemtop">
+        <div><h3>${esc(itemLabel(x))}</h3><p>সুন্নতে মুয়াক্কাদা</p></div>
+        <input class="check" type="checkbox" data-check-group="sunnah" data-id="${esc(x.id)}" ${d.sunnah[x.id]?"checked":""}>
+      </div>
+    </div>
+  `).join("") : '<div class="empty">কোনো সুন্নত চালু নেই। সেটিংস থেকে চালু করুন।</div>';
+}
+
+function renderExtra() {
+  const d = getDay();
+  const list = store.extra.filter(x => x.enabled !== false);
+  document.getElementById("extraSunnahList").innerHTML = list.length ? list.map(x => `
+    <div class="item ${d.extra[x.id] ? "done" : ""}">
+      <div class="itemtop">
+        <div><h3>${esc(itemLabel(x))}</h3><p>সুন্নতে জায়েদা (গায়রে মুয়াক্কাদা)</p></div>
+        <input class="check" type="checkbox" data-check-group="extra" data-id="${esc(x.id)}" ${d.extra[x.id]?"checked":""}>
+      </div>
+    </div>
+  `).join("") : '<div class="empty">কোনো সুন্নতে জায়েদা চালু নেই।</div>';
+}
+
+function renderNafl() {
+  const d = getDay();
+  const pList = store.naflPrayers.filter(x => x.enabled !== false);
+  document.getElementById("naflList").innerHTML = pList.length ? pList.map(x => {
+    const rec = d.nafl[x.id] || { done:false, rakats: x.defaultRakats || 2 };
+    return `
+      <div class="item ${rec.done ? "done" : ""}">
+        <div class="itemtop">
+          <div>
+            <h3>${esc(itemLabel(x))}</h3>
+            <p>${rec.done ? `${bn(rec.rakats)} রাকাত সম্পন্ন` : "নফল নামাজ"}</p>
+          </div>
+          <input class="check" type="checkbox" data-nafldone="${esc(x.id)}" ${rec.done?"checked":""}>
+        </div>
+        <div class="counter">
+          <div class="muted">রাকাত সংখ্যা</div>
+          <div class="counter-controls">
+            <button class="cbtn" data-naflrakat="${esc(x.id)}" data-delta="-2" aria-label="রাকাত কমান">−</button>
+            <div class="count-box"><b>${bn(rec.rakats)}</b><small>রাকাত</small></div>
+            <button class="cbtn plus" data-naflrakat="${esc(x.id)}" data-delta="2" aria-label="রাকাত বাড়ান">+</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("") : '<div class="empty">কোনো নফল নামাজ চালু নেই।</div>';
+
+  const oList = store.naflOther.filter(x => x.enabled !== false);
+  document.getElementById("naflOtherList").innerHTML = oList.length ? oList.map(x => `
+    <div class="item ${d.naflOther[x.id] ? "done" : ""}">
+      <div class="itemtop">
+        <div><h3>${esc(itemLabel(x))}</h3><p>নফল ইবাদত</p></div>
+        <input class="check" type="checkbox" data-check-group="naflOther" data-id="${esc(x.id)}" ${d.naflOther[x.id]?"checked":""}>
+      </div>
+    </div>
+  `).join("") : '<div class="empty">কোনো অতিরিক্ত নফল ইবাদত চালু নেই।</div>';
+}
+
+function renderQada() {
+  let sumTotal = 0, sumPaid = 0, sumRem = 0;
+  PRAYERS.forEach(p => {
+    const q = store.qada[p.key];
+    sumTotal += q.total;
+    sumPaid += q.paid;
+    sumRem += Math.max(0, q.total - q.paid);
+  });
+  document.getElementById("qadaSummaryCard").innerHTML = `
+    <div class="row" style="justify-content:space-between;text-align:center">
+      <div class="grow"><small class="muted">মোট অনাদায়ী</small><div style="font-size:19px;font-weight:700">${bn(sumTotal)}</div></div>
+      <div class="grow"><small class="muted">আদায় হয়েছে</small><div style="font-size:19px;font-weight:700;color:var(--brand)">${bn(sumPaid)}</div></div>
+      <div class="grow"><small class="muted">অবশিষ্ট বাকি</small><div style="font-size:19px;font-weight:700;color:var(--danger)">${bn(sumRem)}</div></div>
+    </div>
+  `;
+
+  document.getElementById("qadaList").innerHTML = PRAYERS.map(p => {
+    const q = store.qada[p.key];
+    const rem = Math.max(0, q.total - q.paid);
+    return `
+      <div class="item">
+        <div class="row">
+          <div class="grow">
+            <h3>${prayerName(p.key)}</h3>
+            <p>মোট: ${bn(q.total)} · আদায়: ${bn(q.paid)} · দৈনিক লক্ষ্য: ${bn(q.goal)}</p>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:20px;font-weight:700;color:${rem>0?"var(--danger)":"var(--brand)"}">${bn(rem)}</div>
+            <small class="muted">অবশিষ্ট</small>
+          </div>
+        </div>
+        <div class="row" style="margin-top:9px;justify-content:space-between">
+          <button class="btn sm secondary" data-qadaedit="${p.key}">হিসাব ও লক্ষ্য সেট করুন</button>
+          <div class="counter-controls">
+            <button class="cbtn sm" style="width:36px;height:36px;font-size:17px" data-qadaquick="${p.key}" data-delta="-1" title="আদায় ১ কমান">−</button>
+            <button class="cbtn plus" style="width:68px;height:36px;font-size:13px" data-qadaquick="${p.key}" data-delta="1">+১ আদায়</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("qadaLogList").innerHTML = store.qadaLog.length ? store.qadaLog.slice(0, 10).map(l => {
+    const pObj = PRAYERS.find(x => x.key === l.prayer);
+    return `<div class="listrow"><div class="name">${esc(pObj ? pObj.label : l.prayer)} — ${bn(l.count)} ওয়াক্ত আদায়<small>${dateLabel(l.date)}</small></div><span class="pill">আদায়</span></div>`;
+  }).join("") : '<div class="muted">এখনো কোনো বাকি নামাজ আদায়ের রেকর্ড নেই।</div>';
+}
+
+/* STRICT Morning/Evening Adhkar Card:
+   ONLY Arabic text, Hadith source, Target count, Counter & Done checkbox!
+   No Bengali transliteration or translation!
+*/
+function adhkarCardHtml(item, showSharedBadge) {
+  const d = getDay();
+  const val = Math.max(0, Number(d.counts[item.id]) || 0);
+  const done = val >= item.target;
+  const partial = val > 0 && !done;
+  const isShared = item.collections.length > 1;
+  return `
+    <div class="item ${done ? "done" : ""}">
+      <div class="adhkar-top">
+        <div class="source-line">
+          <span class="pill ${done ? "" : partial ? "warn" : ""}">${done ? "সম্পন্ন" : partial ? "আংশিক" : `${bn(item.target)} বার`}</span>
+          ${showSharedBadge && isShared ? `<span class="pill gold">একক রেকর্ড</span>` : ""}
+        </div>
+        <label class="row" style="gap:6px;cursor:pointer">
+          <span class="muted">সম্পন্ন</span>
+          <input class="check" type="checkbox" data-masterdone="${esc(item.id)}" ${done?"checked":""} aria-label="সম্পন্ন চিহ্ন">
+        </label>
+      </div>
+      <div class="arabic" dir="rtl">${esc(item.arabic || item.name)}</div>
+      <div class="source-line">সূত্র: ${esc(item.source || "ব্যক্তিগত আমল")}</div>
+      <div class="counter">
+        <div>
+          <span class="muted">পড়ার সংখ্যা: <b>${bn(item.target)} বার</b></span>
+        </div>
+        <div class="counter-controls">
+          <button class="cbtn reset" data-masterreset="${esc(item.id)}" title="রিসেট" aria-label="রিসেট">↺</button>
+          <button class="cbtn" data-masterdelta="${esc(item.id)}" data-delta="-1" aria-label="এক কমান">−</button>
+          <div class="count-box">
+            <b>${bn(val)}</b>
+            <small>/ ${bn(item.target)}</small>
+          </div>
+          <button class="cbtn plus" data-masterdelta="${esc(item.id)}" data-delta="1" ${done ? "disabled" : ""} aria-label="এক বাড়ান">+</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderAdhkar() {
+  const list = store.masterItems.filter(x => x.enabled !== false && x.collections.includes(adhkarPeriod));
+  document.getElementById("adhkarList").innerHTML = list.length
+    ? list.map(x => adhkarCardHtml(x, false)).join("")
+    : '<div class="empty">এই তালিকায় কোনো আমল চালু নেই।</div>';
+  document.querySelectorAll("[data-adhkar]").forEach(b =>
+    b.classList.toggle("active", b.dataset.adhkar === adhkarPeriod)
+  );
+}
+
+function renderOther() {
+  const col = otherTab === "dhikr" ? "other_dhikr" : "daily_dua";
+  const list = store.masterItems.filter(x => x.enabled !== false && x.collections.includes(col));
+  document.getElementById("otherList").innerHTML = list.length
+    ? list.map(x => adhkarCardHtml(x, true)).join("")
+    : '<div class="empty">এই বিভাগে এখনো কোনো আমল নেই।</div>';
+  document.querySelectorAll("[data-othertab]").forEach(b =>
+    b.classList.toggle("active", b.dataset.othertab === otherTab)
+  );
+}
+
+function renderStudy() {
+  const d = getDay();
+  const list = store.studyItems.filter(x => x.enabled !== false);
+  document.getElementById("studyList").innerHTML = list.length ? list.map(x => {
+    const val = Math.max(0, Number(d.study[x.id]) || 0);
+    const done = val >= x.target;
+    const partial = val > 0 && !done;
+    const pct = Math.min(100, Math.round((val / x.target) * 100));
+    return `
+      <div class="item ${done ? "done" : ""}">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h3>${esc(itemLabel(x))}</h3>
+            <p>লক্ষ্য: ${bn(x.target)} ${esc(x.unit)} · আজ: ${bn(val)} ${esc(x.unit)}</p>
+          </div>
+          <span class="pill ${done ? "" : partial ? "warn" : "danger"}">
+            ${done ? "সম্পন্ন" : partial ? "আংশিক (" + bn(pct) + "%)" : "বাকি"}
+          </span>
+        </div>
+        <div class="mini-bar" style="margin-top:9px"><span style="width:${pct}%"></span></div>
+        <div class="row" style="justify-content:flex-end;margin-top:9px;gap:6px">
+          <button class="btn sm secondary" data-studydelta="${esc(x.id)}" data-delta="-1">−১ ${esc(x.unit)}</button>
+          <button class="btn sm" data-studydelta="${esc(x.id)}" data-delta="1">+১ ${esc(x.unit)}</button>
+        </div>
+      </div>
+    `;
+  }).join("") : '<div class="empty">কোনো অধ্যয়ন লক্ষ্য চালু নেই।</div>';
+
+  const sel = document.getElementById("studyItemSelect");
+  sel.innerHTML = list.map(x => `<option value="${esc(x.id)}">${esc(x.label)} (${esc(x.unit)})</option>`).join("");
+}
+
+/* ========================================================
+   REPORTS: DAILY, WEEKLY, MONTHLY
+======================================================== */
+function getReportDates() {
+  if (reportPeriod === "day") return [reportRefDate];
+  if (reportPeriod === "week") {
+    const end = new Date(reportRefDate + "T12:00:00");
+    const arr = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(end);
+      d.setDate(d.getDate() - i);
+      arr.push(isoFrom(d));
+    }
+    return arr;
+  }
+  // month
+  const arr = [];
+  const daysInMonth = new Date(reportYear, reportMonth + 1, 0).getDate();
+  for (let day = 1; day <= daysInMonth; day++) {
+    arr.push(isoFrom(new Date(reportYear, reportMonth, day)));
+  }
+  return arr;
+}
+
+function aggregateDates(dates) {
+  let sumDone = 0, sumPartial = 0, sumLeft = 0, sumPct = 0;
+  const cats = {};
+  const missedMap = {};
+  const dailyStats = [];
+
+  dates.forEach(dt => {
+    const res = computeDayRecords(dt);
+    sumDone += res.done;
+    sumPartial += res.partial;
+    sumLeft += res.left;
+    sumPct += res.pct;
+    dailyStats.push({ date: dt, ...res });
+
+    res.records.forEach(r => {
+      if (!cats[r.cat]) cats[r.cat] = { label: r.catLabel, done:0, partial:0, total:0 };
+      cats[r.cat].total++;
+      if (r.state === "done") cats[r.cat].done++;
+      else if (r.state === "partial") cats[r.cat].partial++;
+      else {
+        if (!missedMap[r.id]) missedMap[r.id] = { label: r.label, catLabel: r.catLabel, count:0 };
+        missedMap[r.id].count++;
+      }
+    });
+  });
+
+  const avgPct = dates.length ? Math.round(sumPct / dates.length) : 0;
+  const bestDay = dailyStats.reduce((best, x) => (!best || x.done > best.done ? x : best), null);
+  const topMissed = Object.values(missedMap)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 6);
+
+  return { sumDone, sumPartial, sumLeft, avgPct, cats, dailyStats, bestDay, topMissed };
+}
+
+function renderReports() {
+  document.querySelectorAll("[data-report]").forEach(b =>
+    b.classList.toggle("active", b.dataset.report === reportPeriod)
+  );
+
+  const dates = getReportDates();
+  const agg = aggregateDates(dates);
+
+  // Period navigation label
+  const pLabel = document.getElementById("periodLabel");
+  if (reportPeriod === "day") {
+    pLabel.textContent = dateLabel(reportRefDate);
+  } else if (reportPeriod === "week") {
+    pLabel.textContent = `${dateLabel(dates[0]).split(",")[1] || dates[0]} — ${dateLabel(dates[dates.length-1]).split(",")[1] || dates[dates.length-1]}`;
+  } else {
+    pLabel.textContent = monthLabel(reportYear, reportMonth);
+  }
+
+  // Monthly comparison with previous month
+  let comparisonHtml = "";
+  if (reportPeriod === "month") {
+    const prevDate = new Date(reportYear, reportMonth - 1, 1);
+    const pDays = new Date(prevDate.getFullYear(), prevDate.getMonth() + 1, 0).getDate();
+    const prevDates = [];
+    for (let i = 1; i <= pDays; i++) prevDates.push(isoFrom(new Date(prevDate.getFullYear(), prevDate.getMonth(), i)));
+    const prevAgg = aggregateDates(prevDates);
+    const diff = agg.avgPct - prevAgg.avgPct;
+    comparisonHtml = `
+      <div class="row" style="justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
+        <span class="muted">আগের মাসের (${monthLabel(prevDate.getFullYear(), prevDate.getMonth())}) সাথে তুলনা</span>
+        <span class="delta ${diff>0?"up":diff<0?"down":"flat"}">${diff>0?"+":""}${bn(diff)}%</span>
+      </div>
+    `;
+  }
+
+  document.getElementById("reportSummaryCard").innerHTML = `
+    <div class="stats-4" style="margin-bottom:0">
+      <div class="stat" style="box-shadow:none;padding:10px"><small>সম্পন্ন</small><strong class="green" style="font-size:20px">${bn(agg.sumDone)}</strong></div>
+      <div class="stat" style="box-shadow:none;padding:10px"><small>আংশিক</small><strong class="warn" style="font-size:20px">${bn(agg.sumPartial)}</strong></div>
+      <div class="stat" style="box-shadow:none;padding:10px"><small>অসম্পন্ন</small><strong class="danger" style="font-size:20px">${bn(agg.sumLeft)}</strong></div>
+      <div class="stat" style="box-shadow:none;padding:10px"><small>গড় হার</small><strong style="font-size:20px">${bn(agg.avgPct)}%</strong></div>
+    </div>
+    ${comparisonHtml}
+  `;
+
+  document.getElementById("reportHighlightsCard").innerHTML = `
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div>
+        <small class="muted">সর্বোচ্চ আমল হয়েছে</small>
+        <div style="font-weight:700;font-size:14px;margin-top:2px">
+          ${agg.bestDay && agg.bestDay.done > 0 ? `${dateLabel(agg.bestDay.date)} (${bn(agg.bestDay.done)}টি)` : "এখনো রেকর্ড নেই"}
+        </div>
+      </div>
+      <div>
+        <small class="muted">রিপোর্টের মোট দিন</small>
+        <div style="font-weight:700;font-size:14px;margin-top:2px;text-align:right">${bn(dates.length)} দিন</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("reportChartTitle").textContent =
+    reportPeriod === "day" ? "আজকের অগ্রগতি" :
+    reportPeriod === "week" ? "সাত দিনের অগ্রগতির চার্ট" : "মাসের দিনভিত্তিক অগ্রগতি";
+
+  document.getElementById("reportChart").innerHTML = agg.dailyStats.map(x => `
+    <div class="chartrow">
+      <span>${reportPeriod === "month" ? bn(new Date(x.date+"T12:00:00").getDate()) + " তারিখ" : shortDayLabel(x.date)}</span>
+      <div class="chartbar"><span style="width:${x.pct}%"></span></div>
+      <b style="text-align:right">${bn(x.pct)}%</b>
+    </div>
+  `).join("");
+
+  const catOrder = ["fard","takbir","sunnah","extra","nafl","morning","evening","other","study"];
+  document.getElementById("reportCategories").innerHTML = catOrder
+    .filter(k => agg.cats[k])
+    .map(k => {
+      const c = agg.cats[k];
+      const pct = c.total ? Math.round((c.done / c.total) * 100) : 0;
+      return `
+        <div class="listrow">
+          <div class="name">
+            <b>${esc(c.label)}</b>
+            <small>সম্পন্ন: ${bn(c.done)} / ${bn(c.total)}${c.partial ? ` · আংশিক: ${bn(c.partial)}` : ""}</small>
+          </div>
+          <span class="pill ${pct>=80?"":pct>=40?"warn":"danger"}">${bn(pct)}%</span>
+        </div>
+      `;
+    }).join("");
+
+  document.getElementById("reportMissedList").innerHTML = agg.topMissed.length
+    ? agg.topMissed.map(m => `
+        <div class="listrow">
+          <div class="name">${esc(m.label)}<small>${esc(m.catLabel)}</small></div>
+          <span class="pill danger">${bn(m.count)} দিন বাকি</span>
+        </div>
+      `).join("")
+    : '<div class="muted">চমৎকার! কোনো নিয়মিত বাদ পড়া আমল নেই।</div>';
+}
+
+/* ========================================================
+   SETTINGS & PERSONALIZATION
+======================================================== */
+function renderSettings() {
+  document.getElementById("darkToggle").checked = !!store.dark;
+
+  const filter = document.getElementById("manageFilterSelect").value;
+  let rows = [];
+
+  const hs = document.getElementById("hijriOffsetSelect");
+  if (hs) hs.value = String(store.hijriOffset || 0);
+
+  if (filter === "all" || filter === "sunnah") {
+    store.sunnah.forEach(x => rows.push({ kind:"sunnah", id:x.id, label:itemLabel(x), meta:t("secSunnah"), enabled:x.enabled!==false, canEdit:true, canDel:true }));
+  }
+  if (filter === "all" || filter === "extra") {
+    store.extra.forEach(x => rows.push({ kind:"extra", id:x.id, label:itemLabel(x), meta:t("secExtra"), enabled:x.enabled!==false, canEdit:true, canDel:true }));
+  }
+  if (filter === "all" || filter === "nafl") {
+    store.naflPrayers.forEach(x => rows.push({ kind:"naflPrayer", id:x.id, label:itemLabel(x), meta:t("secNafl"), enabled:x.enabled!==false, canEdit:true, canDel:true }));
+    store.naflOther.forEach(x => rows.push({ kind:"naflOther", id:x.id, label:itemLabel(x), meta:t("secNafl"), enabled:x.enabled!==false, canEdit:true, canDel:true }));
+  }
+  if (filter === "all" || filter === "morning") {
+    store.masterItems.filter(x => x.collections.includes("morning")).forEach(x => {
+      rows.push({ kind:"master", id:x.id, label:x.name, meta:`${t("morningTab")} · ${bn(x.target)} ${t("times")}`, enabled:x.enabled!==false, canEdit:true, canDel:true });
+    });
+  }
+  if (filter === "all" || filter === "evening") {
+    store.masterItems.filter(x => x.collections.includes("evening")).forEach(x => {
+      if (filter === "all" && x.collections.includes("morning")) return;
+      rows.push({ kind:"master", id:x.id, label:x.name, meta:`${t("eveningTab")} · ${bn(x.target)} ${t("times")}`, enabled:x.enabled!==false, canEdit:true, canDel:true });
+    });
+  }
+  if (filter === "all" || filter === "other") {
+    store.masterItems.filter(x => x.collections.includes("other_dhikr") || x.collections.includes("daily_dua")).forEach(x => {
+      if (filter === "all" && (x.collections.includes("morning") || x.collections.includes("evening"))) return;
+      rows.push({ kind:"master", id:x.id, label:x.name, meta:`${t("secOther")} · ${bn(x.target)} ${t("times")}`, enabled:x.enabled!==false, canEdit:true, canDel:true });
+    });
+  }
+  if (filter === "all" || filter === "study") {
+    store.studyItems.forEach(x => rows.push({ kind:"study", id:x.id, label:itemLabel(x), meta:`${t("secQuran")} · ${bn(x.target)} ${x.unit}`, enabled:x.enabled!==false, canEdit:true, canDel:true }));
+  }
+
+  document.getElementById("manageItemsList").innerHTML = rows.map(r => `
+    <div class="listrow">
+      <div class="name">
+        <b>${esc(r.label)}</b>
+        <small>${esc(r.meta)}</small>
+      </div>
+      <div class="row" style="gap:6px">
+        ${r.canEdit ? `<button class="btn sm secondary" data-editkind="${r.kind}" data-editid="${esc(r.id)}">${t("edit")}</button>` : ""}
+        ${r.canDel ? `<button class="btn sm danger" data-delkind="${r.kind}" data-delid="${esc(r.id)}">${t("del")}</button>` : ""}
+        <label class="switch">
+          <input type="checkbox" data-togglekind="${r.kind}" data-toggleid="${esc(r.id)}" ${r.enabled?"checked":""}>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("reminderList").innerHTML = store.reminders.map(r => `
+    <div class="listrow">
+      <div class="name"><b>${esc(r.label)}</b></div>
+      <div class="row" style="gap:8px">
+        <input type="time" value="${esc(r.time)}" data-remtime="${esc(r.id)}" style="padding:5px 7px;border:1px solid var(--line);border-radius:9px;background:var(--card-2);font-size:12px">
+        <label class="switch">
+          <input type="checkbox" data-remtoggle="${esc(r.id)}" ${r.enabled?"checked":""}>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderAll() {
+  document.body.classList.toggle("dark", !!store.dark);
+  applyLanguageUI();
+  renderHeader();
+  renderHome();
+  renderPrayer();
+  renderSunnah();
+  renderExtra();
+  renderNafl();
+  renderQada();
+  renderAdhkar();
+  renderOther();
+  renderStudy();
+  renderReports();
+  renderSettings();
+}
+
+function go(sectionId) {
+  activeSection = sectionId;
+  document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === sectionId));
+  document.querySelectorAll(".navbtn").forEach(b => b.classList.toggle("active", b.dataset.go === sectionId));
+  document.getElementById("menuSheet").classList.remove("open");
+  if (sectionId === "reports") renderReports();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+/* ========================================================
+   EVENT LISTENERS
+======================================================== */
+document.addEventListener("click", e => {
+  const nav = e.target.closest("[data-go]");
+  if (nav) { go(nav.dataset.go); return; }
+
+  const ps = e.target.closest("[data-pstatus]");
+  if (ps) {
+    const rec = ensurePrayer(getDay(), ps.dataset.pstatus);
+    rec.status = ps.dataset.val;
+    save();
+    return;
+  }
+
+  const ap = e.target.closest("[data-adhkar]");
+  if (ap) { adhkarPeriod = ap.dataset.adhkar; renderAdhkar(); return; }
+
+  const ot = e.target.closest("[data-othertab]");
+  if (ot) { otherTab = ot.dataset.othertab; renderOther(); return; }
+
+  const rp = e.target.closest("[data-report]");
+  if (rp) { reportPeriod = rp.dataset.report; renderReports(); return; }
+
+  const md = e.target.closest("[data-masterdelta]");
+  if (md) {
+    const id = md.dataset.masterdelta;
+    const item = store.masterItems.find(x => x.id === id);
+    if (!item) return;
+    const d = getDay();
+    const cur = Math.max(0, Number(d.counts[id]) || 0);
+    const next = Math.min(item.target, Math.max(0, cur + Number(md.dataset.delta)));
+    d.counts[id] = next;
+    save();
+    if (next === item.target && cur < item.target) showToast("আমল সম্পন্ন হয়েছে!");
+    return;
+  }
+
+  const mr = e.target.closest("[data-masterreset]");
+  if (mr) {
+    getDay().counts[mr.dataset.masterreset] = 0;
+    save();
+    showToast("কাউন্টার রিসেট হয়েছে");
+    return;
+  }
+
+  const nr = e.target.closest("[data-naflrakat]");
+  if (nr) {
+    const id = nr.dataset.naflrakat;
+    const d = getDay();
+    const item = store.naflPrayers.find(x => x.id === id);
+    if (!d.nafl[id]) d.nafl[id] = { done:false, rakats: (item && item.defaultRakats) || 2 };
+    d.nafl[id].rakats = Math.max(2, (Number(d.nafl[id].rakats) || 2) + Number(nr.dataset.delta));
+    save();
+    return;
+  }
+
+  const sd = e.target.closest("[data-studydelta]");
+  if (sd) {
+    const id = sd.dataset.studydelta;
+    const d = getDay();
+    d.study[id] = Math.max(0, (Number(d.study[id]) || 0) + Number(sd.dataset.delta));
+    save();
+    return;
+  }
+
+  const qq = e.target.closest("[data-qadaquick]");
+  if (qq) {
+    const key = qq.dataset.qadaquick;
+    const delta = Number(qq.dataset.delta);
+    const q = store.qada[key];
+    if (delta > 0) {
+      q.paid += delta;
+      store.qadaLog.unshift({ prayer:key, count:delta, date:isoToday() });
+      store.qadaLog = store.qadaLog.slice(0, 100);
+      showToast("বাকি নামাজ আদায় রেকর্ড হয়েছে");
+    } else {
+      q.paid = Math.max(0, q.paid + delta);
+    }
+    save();
+    return;
+  }
+
+  const qe = e.target.closest("[data-qadaedit]");
+  if (qe) {
+    const key = qe.dataset.qadaedit;
+    const pObj = PRAYERS.find(x => x.key === key);
+    const q = store.qada[key];
+    document.getElementById("qadaEditTitle").textContent = `${pObj.label} — বাকি নামাজের হিসাব`;
+    document.getElementById("qadaEditKey").value = key;
+    document.getElementById("qadaEditTotal").value = q.total;
+    document.getElementById("qadaEditPaid").value = q.paid;
+    document.getElementById("qadaEditGoal").value = q.goal;
+    document.getElementById("qadaEditModal").classList.add("open");
+    return;
+  }
+
+  const eb = e.target.closest("[data-editid]");
+  if (eb) {
+    openEditModal(eb.dataset.editkind, eb.dataset.editid);
+    return;
+  }
+
+  const db = e.target.closest("[data-delid]");
+  if (db) {
+    const kind = db.dataset.delkind;
+    const id = db.dataset.delid;
+    askConfirm(t("delTitle"), t("delMsg"), () => {
+      if (kind === "sunnah") store.sunnah = store.sunnah.filter(x => x.id !== id);
+      if (kind === "extra") store.extra = store.extra.filter(x => x.id !== id);
+      if (kind === "naflPrayer") store.naflPrayers = store.naflPrayers.filter(x => x.id !== id);
+      if (kind === "naflOther") store.naflOther = store.naflOther.filter(x => x.id !== id);
+      if (kind === "master") store.masterItems = store.masterItems.filter(x => x.id !== id);
+      if (kind === "study") store.studyItems = store.studyItems.filter(x => x.id !== id);
+      save();
+      showToast(t("deletedMsg"));
+    });
+  }
+});
+
+document.addEventListener("change", e => {
+  const t = e.target;
+
+  if (t.matches("[data-takbir]")) {
+    const rec = ensurePrayer(getDay(), t.dataset.takbir);
+    rec.takbir = t.checked;
+    save();
+    return;
+  }
+
+  if (t.matches("[data-check-group]")) {
+    getDay()[t.dataset.checkGroup][t.dataset.id] = t.checked;
+    save();
+    return;
+  }
+
+  if (t.matches("[data-nafldone]")) {
+    const id = t.dataset.nafldone;
+    const d = getDay();
+    const item = store.naflPrayers.find(x => x.id === id);
+    if (!d.nafl[id]) d.nafl[id] = { done:false, rakats:(item && item.defaultRakats) || 2 };
+    d.nafl[id].done = t.checked;
+    save();
+    return;
+  }
+
+  if (t.matches("[data-masterdone]")) {
+    const id = t.dataset.masterdone;
+    const item = store.masterItems.find(x => x.id === id);
+    if (!item) return;
+    getDay().counts[id] = t.checked ? item.target : 0;
+    save();
+    return;
+  }
+
+  if (t.matches("[data-toggleid]")) {
+    const kind = t.dataset.togglekind;
+    const id = t.dataset.toggleid;
+    const arr =
+      kind === "sunnah" ? store.sunnah :
+      kind === "extra" ? store.extra :
+      kind === "naflPrayer" ? store.naflPrayers :
+      kind === "naflOther" ? store.naflOther :
+      kind === "master" ? store.masterItems :
+      kind === "study" ? store.studyItems : null;
+    if (arr) {
+      const item = arr.find(x => x.id === id);
+      if (item) { item.enabled = t.checked; save(); }
+    }
+    return;
+  }
+
+  if (t.matches("[data-remtoggle]")) {
+    const rem = store.reminders.find(x => x.id === t.dataset.remtoggle);
+    if (rem) { rem.enabled = t.checked; save(); showToast(t.checked ? "রিমাইন্ডার চালু হয়েছে" : "রিমাইন্ডার বন্ধ হয়েছে"); }
+    return;
+  }
+
+  if (t.matches("[data-remtime]")) {
+    const rem = store.reminders.find(x => x.id === t.dataset.remtime);
+    if (rem) { rem.time = t.value; save(); }
+    return;
+  }
+});
+
+/* Header & Date controls */
+document.getElementById("prevDateBtn").onclick = () => { currentDate = addDays(currentDate, -1); renderAll(); };
+document.getElementById("nextDateBtn").onclick = () => { currentDate = addDays(currentDate, 1); renderAll(); };
+document.getElementById("datePicker").onchange = e => {
+  if (e.target.value) { currentDate = e.target.value; renderAll(); }
+};
+document.getElementById("themeBtn").onclick = () => { store.dark = !store.dark; save(); };
+document.getElementById("darkToggle").onchange = e => { store.dark = e.target.checked; save(); };
+
+/* Report navigation */
+document.getElementById("periodPrevBtn").onclick = () => {
+  if (reportPeriod === "day") reportRefDate = addDays(reportRefDate, -1);
+  else if (reportPeriod === "week") reportRefDate = addDays(reportRefDate, -7);
+  else {
+    reportMonth--;
+    if (reportMonth < 0) { reportMonth = 11; reportYear--; }
+  }
+  renderReports();
+};
+document.getElementById("periodNextBtn").onclick = () => {
+  if (reportPeriod === "day") reportRefDate = addDays(reportRefDate, 1);
+  else if (reportPeriod === "week") reportRefDate = addDays(reportRefDate, 7);
+  else {
+    reportMonth++;
+    if (reportMonth > 11) { reportMonth = 0; reportYear++; }
+  }
+  renderReports();
+};
+
+/* Study Add */
+document.getElementById("studyAddBtn").onclick = () => {
+  const id = document.getElementById("studyItemSelect").value;
+  const amt = Math.max(1, Number(document.getElementById("studyAmountInput").value) || 0);
+  if (!id || !amt) return;
+  const d = getDay();
+  d.study[id] = Math.max(0, Number(d.study[id]) || 0) + amt;
+  save();
+  showToast("অধ্যয়ন রেকর্ড সংরক্ষিত হয়েছে");
+};
+
+/* Qada Form Add */
+document.getElementById("qadaPayBtn").onclick = () => {
+  const key = document.getElementById("qadaPrayerSelect").value;
+  const cnt = Math.max(1, Number(document.getElementById("qadaPayCount").value) || 1);
+  store.qada[key].paid += cnt;
+  store.qadaLog.unshift({ prayer:key, count:cnt, date:isoToday() });
+  store.qadaLog = store.qadaLog.slice(0, 100);
+  document.getElementById("qadaPayCount").value = "1";
+  save();
+  showToast("বাকি নামাজের হিসাব আপডেট হয়েছে");
+};
+
+document.getElementById("saveQadaEditBtn").onclick = () => {
+  const key = document.getElementById("qadaEditKey").value;
+  store.qada[key] = {
+    total: Math.max(0, Number(document.getElementById("qadaEditTotal").value) || 0),
+    paid: Math.max(0, Number(document.getElementById("qadaEditPaid").value) || 0),
+    goal: Math.max(0, Number(document.getElementById("qadaEditGoal").value) || 0)
+  };
+  document.getElementById("qadaEditModal").classList.remove("open");
+  save();
+  showToast("বাকি নামাজের লক্ষ্য আপডেট হয়েছে");
+};
+document.getElementById("closeQadaModalBtn").onclick = () => document.getElementById("qadaEditModal").classList.remove("open");
+
+/* Menu sheet */
+document.getElementById("moreMenuBtn").onclick = () => document.getElementById("menuSheet").classList.add("open");
+document.getElementById("closeMenuSheetBtn").onclick = () => document.getElementById("menuSheet").classList.remove("open");
+document.getElementById("menuSheet").onclick = e => {
+  if (e.target.id === "menuSheet") document.getElementById("menuSheet").classList.remove("open");
+};
+
+/* Shortcuts to Settings add form */
+document.getElementById("addNaflOpenBtn").onclick = () => {
+  document.getElementById("newItemSection").value = "nafl_other";
+  go("settings");
+  document.getElementById("newItemName").focus();
+};
+document.getElementById("addCustomFromOtherBtn").onclick = () => {
+  document.getElementById("newItemSection").value = otherTab === "dhikr" ? "other_dhikr" : "daily_dua";
+  go("settings");
+  document.getElementById("newItemName").focus();
+};
+
+/* Add Custom Personal Item */
+document.getElementById("addNewItemBtn").onclick = () => {
+  const sec = document.getElementById("newItemSection").value;
+  const name = document.getElementById("newItemName").value.trim();
+  const arabic = document.getElementById("newItemArabic").value.trim();
+  const source = document.getElementById("newItemSource").value.trim() || "ব্যক্তিগত আমল";
+  const target = Math.max(1, Number(document.getElementById("newItemTarget").value) || 1);
+  if (!name) { showToast("আমলের নাম লিখুন"); return; }
+
+  const id = "custom_" + Date.now();
+  const unit = (document.getElementById("newItemUnit")?.value || "").trim() || "পৃষ্ঠা";
+  if (sec === "sunnah") {
+    store.sunnah.push({ id, label: name, enabled:true });
+  } else if (sec === "extra") {
+    store.extra.push({ id, label: name, enabled:true });
+  } else if (sec === "nafl_prayer") {
+    store.naflPrayers.push({ id, label: name, defaultRakats: Math.max(2, target % 2 === 0 ? target : target + 1), enabled:true });
+  } else if (sec === "nafl_other") {
+    store.naflOther.push({ id, label: name, enabled:true });
+  } else if (sec === "study") {
+    store.studyItems.push({ id, label: name, unit, target, enabled:true });
+  } else {
+    store.masterItems.push({
+      id, collections: [sec], name, arabic: arabic || name, source, target, enabled:true, isDefault:false
+    });
+  }
+  document.getElementById("newItemName").value = "";
+  document.getElementById("newItemArabic").value = "";
+  document.getElementById("newItemSource").value = "";
+  document.getElementById("newItemTarget").value = "1";
+  save();
+  showToast("নতুন ব্যক্তিগত আমল যোগ হয়েছে");
+};
+
+/* Edit Item Modal */
+function openEditModal(kind, id) {
+  document.getElementById("editItemKind").value = kind;
+  document.getElementById("editItemId").value = id;
+  const arWrap = document.getElementById("editArabicWrap");
+  const srcWrap = document.getElementById("editSourceWrap");
+  const tgtInput = document.getElementById("editItemTarget");
+
+  if (kind === "master") {
+    const x = store.masterItems.find(i => i.id === id);
+    if (!x) return;
+    document.getElementById("editItemName").value = x.name;
+    document.getElementById("editItemArabic").value = x.arabic || "";
+    document.getElementById("editItemSource").value = x.source || "";
+    tgtInput.value = x.target;
+    arWrap.style.display = "flex";
+    srcWrap.style.display = "flex";
+    tgtInput.parentElement.style.display = "flex";
+  } else if (kind === "study") {
+    const x = store.studyItems.find(i => i.id === id);
+    if (!x) return;
+    document.getElementById("editItemName").value = x.label;
+    tgtInput.value = x.target;
+    arWrap.style.display = "none";
+    srcWrap.style.display = "none";
+    tgtInput.parentElement.style.display = "flex";
+  } else {
+    const arr = kind === "sunnah" ? store.sunnah : kind === "extra" ? store.extra : kind === "naflPrayer" ? store.naflPrayers : store.naflOther;
+    const x = arr.find(i => i.id === id);
+    if (!x) return;
+    document.getElementById("editItemName").value = x.label;
+    arWrap.style.display = "none";
+    srcWrap.style.display = "none";
+    tgtInput.parentElement.style.display = "none";
+  }
+  document.getElementById("editModal").classList.add("open");
+}
+
+document.getElementById("saveEditItemBtn").onclick = () => {
+  const kind = document.getElementById("editItemKind").value;
+  const id = document.getElementById("editItemId").value;
+  const name = document.getElementById("editItemName").value.trim();
+  if (!name) { showToast("নাম খালি রাখা যাবে না"); return; }
+
+  if (kind === "master") {
+    const x = store.masterItems.find(i => i.id === id);
+    if (x) {
+      x.name = name;
+      x.arabic = document.getElementById("editItemArabic").value.trim() || x.arabic;
+      x.source = document.getElementById("editItemSource").value.trim() || x.source;
+      x.target = Math.max(1, Number(document.getElementById("editItemTarget").value) || 1);
+    }
+  } else if (kind === "study") {
+    const x = store.studyItems.find(i => i.id === id);
+    if (x) {
+      x.label = name;
+      x.target = Math.max(1, Number(document.getElementById("editItemTarget").value) || 1);
+    }
+  } else {
+    const arr = kind === "sunnah" ? store.sunnah : kind === "extra" ? store.extra : kind === "naflPrayer" ? store.naflPrayers : store.naflOther;
+    const x = arr.find(i => i.id === id);
+    if (x) x.label = name;
+  }
+  document.getElementById("editModal").classList.remove("open");
+  save();
+  showToast("পরিবর্তন সংরক্ষিত হয়েছে");
+};
+document.getElementById("closeEditModalBtn").onclick = () => document.getElementById("editModal").classList.remove("open");
+document.getElementById("manageFilterSelect").onchange = renderSettings;
+
+/* Backup Export / Import / Reset */
+function downloadBackup() {
+  try {
+    const blob = new Blob([JSON.stringify(store, null, 2)], { type:"application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "amale-yawmiyah-backup-" + isoToday() + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("ব্যাকআপ ফাইল ডাউনলোড হয়েছে");
+  } catch (err) {
+    showToast("ব্যাকআপ ডাউনলোড ব্যর্থ হয়েছে");
+  }
+}
+document.getElementById("quickBackupBtn").onclick = downloadBackup;
+document.getElementById("backupDownloadBtn").onclick = downloadBackup;
+
+document.getElementById("importBackupBtn").onclick = () => {
+  const f = document.getElementById("importFileInput").files[0];
+  if (!f) { showToast("আগে একটি JSON ব্যাকআপ ফাইল নির্বাচন করুন"); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed || typeof parsed !== "object" || !parsed.days) {
+        showToast("সঠিক ব্যাকআপ ফাইল নয়");
+        return;
+      }
+      askConfirm("ব্যাকআপ পুনরুদ্ধার", "বর্তমান তথ্যের পরিবর্তে ব্যাকআপ ফাইলের তথ্য ব্যবহার করবেন?", () => {
+        store = sanitizeStore(parsed);
+        save();
+        showToast("ব্যাকআপ সফলভাবে ফিরিয়ে আনা হয়েছে");
+      });
+    } catch (err) {
+      showToast("ফাইলটি পড়া যায়নি");
+    }
+  };
+  reader.readAsText(f);
+};
+
+document.getElementById("resetAllBtn").onclick = () => {
+  askConfirm("সব তথ্য মুছে ফেলবেন?", "এটি করলে এই ডিভাইসে সংরক্ষিত সকল আমল, রিপোর্ট ও বাকি নামাজের হিসাব স্থায়ীভাবে মুছে যাবে।", () => {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    store = createDefaultStore();
+    currentDate = isoToday();
+    save();
+    showToast("সব তথ্য রিসেট করা হয়েছে");
+  });
+};
+
+/* Confirm Modal buttons */
+document.getElementById("confirmCancelBtn").onclick = () => {
+  confirmCallback = null;
+  document.getElementById("confirmModal").classList.remove("open");
+};
+document.getElementById("confirmOkBtn").onclick = () => {
+  const fn = confirmCallback;
+  confirmCallback = null;
+  document.getElementById("confirmModal").classList.remove("open");
+  if (typeof fn === "function") fn();
+};
+
+
+/* Language & Hijri Offset listeners */
+document.getElementById("langQuickBtn").onclick = () => {
+  const order = ["bn", "ar", "en"];
+  const idx = order.indexOf(currentLang());
+  store.lang = order[(idx + 1) % order.length];
+  save();
+};
+document.querySelectorAll("[data-lang]").forEach(btn => {
+  btn.onclick = () => {
+    store.lang = btn.dataset.lang;
+    save();
+  };
+});
+document.getElementById("hijriOffsetSelect").onchange = e => {
+  store.hijriOffset = Math.max(-2, Math.min(2, Number(e.target.value) || 0));
+  save();
+};
+document.getElementById("newItemSection").onchange = e => {
+  const sec = e.target.value;
+  const uWrap = document.getElementById("newItemUnitWrap");
+  const aWrap = document.getElementById("newItemArabicWrap");
+  if (uWrap) uWrap.style.display = sec === "study" ? "flex" : "none";
+  if (aWrap) aWrap.style.display = ["morning","evening","other_dhikr","daily_dua"].includes(sec) ? "flex" : "none";
+};
+
+/* Initial Render */
+renderAll();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

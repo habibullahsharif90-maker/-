@@ -1,0 +1,26 @@
+{
+  "name": "আমালে ইয়াওমিয়্যাহ — ব্যক্তিগত আমল ট্র্যাকার",
+  "short_name": "আমালে ইয়াওমিয়্যাহ",
+  "description": "দৈনিক নামাজ, তাকবীরে উলা, সুন্নত, নফল, সকাল-সন্ধ্যার যিকির, বাকি নামাজ ও রিপোর্ট ট্র্যাকার।",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f5c45",
+  "theme_color": "#0f5c45",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
